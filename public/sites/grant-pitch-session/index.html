@@ -146,6 +146,17 @@ footer{color:var(--muted);font-size:14px;padding:40px 0 60px;border-top:1px soli
 .hello .disc{background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.4);border-radius:10px;padding:10px 14px;font-size:15px}
 .sig{margin-top:12px;line-height:1.4}.sig b{display:block;color:var(--accent);font-size:17px}.sig span{color:var(--muted);font-size:14px}
 @media (max-width:600px){.hello .wrap{flex-direction:column;gap:14px}.hello img{width:72px;height:72px}}
+
+.fb{margin-top:16px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:14px 16px}
+.fb .q{font-weight:600;color:var(--accent);margin:0 0 10px}
+.fb .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.thumb{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;font:inherit;font-size:15px;cursor:pointer;min-height:44px}
+.thumb[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.fb input{flex:1 1 170px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:16px;background:#fff;min-height:44px}
+.fb input:focus{outline:3px solid rgba(0,200,150,.25);border-color:var(--mint)}
+.fb .send{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.fb .send[aria-disabled=true]{opacity:.45;pointer-events:none}
+.fb .tiny{font-size:13px;color:var(--muted);margin:8px 0 0}
 @media print{nav,.toolbar,textarea,.btn{display:none}.slide{break-inside:avoid}.slide .body{display:block}header{background:#0d3d2f;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
@@ -163,6 +174,19 @@ footer{color:var(--muted);font-size:14px;padding:40px 0 60px;border-top:1px soli
     <p>I created this guide for myself, and I'm sharing it with you in the hope that it helps you too. It's based on our Zoom briefing and the email we all received. It's meant to help us structure our thoughts and go through the questions that have already been answered.</p>
     <p class="disc"><b>Please note:</b> this is <b>not an official NSRCEL document</b>. If you have a specific query, please reach out to the NSRCEL team directly, for example through the Slack Q&amp;A channel.</p>
     <div class="sig"><b>Shreya Sinha</b><span>Co-Founder, <a href="https://www.lyfshilp.com" target="_blank" rel="noopener">Lyfshilp Academy</a> &amp; <a href="https://www.agilityai.co.in" target="_blank" rel="noopener">Agility AI</a> · NSRCEL Women Startup Program (WSP 6)</span></div>
+    <div class="fb" id="fb">
+      <p class="q">Did this guide help you? I'd love to know either way 🙏</p>
+      <div class="row" role="group" aria-label="Did this help">
+        <button type="button" class="thumb" data-v="👍 Yes, it helped" aria-pressed="false">👍 Yes, it helped</button>
+        <button type="button" class="thumb" data-v="👎 Not really" aria-pressed="false">👎 Not really</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <input id="fbName" placeholder="Your name" autocomplete="name">
+        <input id="fbVenture" placeholder="Your venture name">
+        <a class="btn send" id="fbSend" href="#" target="_blank" rel="noopener" aria-disabled="true">Send feedback</a>
+      </div>
+      <p class="tiny" id="fbNote">Pick 👍 or 👎 to send. It opens a Google Form confirmation in a new tab. Name and venture are optional.</p>
+    </div>
   </div>
 </div></div>
 
@@ -699,6 +723,31 @@ $('draftBtn').addEventListener('click',async()=>{
   busy=false;$('draftBtn').disabled=false;
 });
 (async()=>{try{if(window.claude&&claude.use){sample=await claude.use('sample');if(sample)document.body.classList.add('ai-on')}}catch(e){}})();
+}
+</script>
+
+<script>
+{
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSfIRh7oIjRp6FKUVlZdJD07uFlEM4EPVmoBiy-c_hodqjXqeg/formResponse';
+const E={v:'entry.1327589572',n:'entry.598639988',w:'entry.959503725'};
+let vote='';
+const send=document.getElementById('fbSend'),nm=document.getElementById('fbName'),vn=document.getElementById('fbVenture');
+function upd(){
+  if(!vote){send.setAttribute('aria-disabled','true');send.href='#';return}
+  const q=new URLSearchParams();q.set(E.v,vote);
+  if(nm.value.trim())q.set(E.n,nm.value.trim());
+  if(vn.value.trim())q.set(E.w,vn.value.trim());
+  q.set('submit','Submit');
+  send.href=FORM+'?'+q.toString();send.setAttribute('aria-disabled','false');
+}
+document.querySelectorAll('.thumb').forEach(b=>b.addEventListener('click',()=>{
+  vote=b.dataset.v;document.querySelectorAll('.thumb').forEach(x=>x.setAttribute('aria-pressed',x===b));upd();
+}));
+[nm,vn].forEach(i=>i.addEventListener('input',upd));
+send.addEventListener('click',e=>{
+  if(!vote){e.preventDefault();return}
+  setTimeout(()=>{document.getElementById('fb').innerHTML='<p class="q" style="margin:0">Thank you for the feedback! 💚 It has been sent. You can close the tab that opened.</p>'},300);
+});
 }
 </script>
 </body>

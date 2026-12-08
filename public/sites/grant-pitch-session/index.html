@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NSRCEL WSP Grant Pitch: Founder Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<meta name="claude:search" content="A guide for founders in the NSRCEL Women Startup Program applying for the midpoint grant. It covers eligibility, submission steps, judging criteria and a slide-by-slide deck blueprint, with an AI assistant that answers questions and drafts pitch deck slides. It works like an interactive handbook and pitch deck workbook.">
+<style>
+:root{
+  /* Lyfshilp Academy palette (lyfshilp.com): deep forest greens, mint accent, gold highlight; DM Sans + Playfair Display */
+  --ink:#0b2219; --muted:#4f6b60; --line:#d7ebe2; --bg:#f6fefa; --card:#fff;
+  --accent:#0d3d2f; --accent-soft:#e2f6ee; --mint:#00c896; --gold:#d4af37; --forest:#071a11;
+  --warn:#a4461d; --warn-soft:#fcefe7; --ok:#0d7a5a; --ok-soft:#e2f6ee;
+}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 "DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--accent)}
+header{background:radial-gradient(circle at 85% 20%,rgba(212,175,55,.16),transparent 45%),radial-gradient(circle at 12% 70%,rgba(0,200,150,.2),transparent 50%),linear-gradient(135deg,#061510 0%,#0d3d2f 50%,#1a5c46 100%);color:#fafdf8;padding:56px 24px 48px;border-bottom:3px solid transparent;border-image:linear-gradient(90deg,#00c896,#00e8ad 40%,#d4af37 60%,#00c896) 1}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header .wrap{padding:0}
+.eyebrow{font-size:14px;color:#7ee8c8;font-weight:600;margin:0 0 10px}
+h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(30px,4.8vw,48px);line-height:1.12;margin:0 0 14px;font-weight:700}
+header p.lede{font-size:18px;max-width:700px;opacity:.92;margin:0}
+.countdown{display:inline-flex;gap:10px;align-items:center;margin-top:26px;background:rgba(0,200,150,.12);border:1px solid rgba(0,200,150,.45);padding:10px 16px;border-radius:10px;font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:rgba(246,254,250,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 16px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:14px;padding:13px 10px;border-bottom:2px solid transparent}
+nav a:hover{color:var(--accent);border-bottom-color:var(--mint)}
+section{padding:48px 0 8px}
+h2{font-family:"Playfair Display",Georgia,serif;font-size:30px;margin:0 0 6px;color:var(--accent)}
+h2 + .sub{color:var(--muted);margin:0 0 22px}
+h3{font-size:17px;margin:0 0 6px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.stat .big{font-family:"Playfair Display",Georgia,serif;font-size:30px;font-weight:700;color:var(--accent);line-height:1.2}
+.stat .lbl{color:var(--muted);font-size:14px;margin-top:4px}
+ul{padding-left:20px;margin:8px 0}
+li{margin:5px 0}
+.note{border-left:4px solid var(--mint);background:var(--accent-soft);padding:14px 18px;border-radius:0 10px 10px 0;margin:18px 0}
+.note.warn{border-color:var(--warn);background:var(--warn-soft)}
+.note.ok{border-color:var(--ok);background:var(--ok-soft)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:rgba(212,175,55,.18);color:#7a5f0c;margin-right:6px}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+/* checklist */
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:8px;cursor:pointer}
+.check input{margin-top:5px;width:18px;height:18px;accent-color:var(--accent);flex-shrink:0}
+.check.done span{color:var(--muted);text-decoration:line-through}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 16px}
+.progress > div{height:100%;background:linear-gradient(90deg,var(--mint),#00e8ad);width:0;transition:width .3s}
+/* slides */
+.slide{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.slide summary{list-style:none;cursor:pointer;display:flex;gap:16px;align-items:center;padding:16px 20px}
+.slide summary::-webkit-details-marker{display:none}
+.num{flex-shrink:0;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#0d3d2f,#1a5c46);color:#fff;box-shadow:inset 0 -3px 0 var(--mint);display:grid;place-items:center;font-weight:700}
+.slide summary .t{font-weight:600;font-size:17px}
+.slide summary .d{color:var(--muted);font-size:14px}
+.slide summary .chev{margin-left:auto;color:var(--muted);transition:transform .2s}
+.slide[open] summary .chev{transform:rotate(90deg)}
+.slide .body{padding:0 20px 20px 74px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.cols h4{margin:6px 0 2px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+textarea{width:100%;min-height:84px;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;resize:vertical;background:var(--bg)}
+textarea:focus{outline:3px solid rgba(0,200,150,.25);border-color:var(--mint)}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 18px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--accent-soft);font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}
+tr:last-child td{border-bottom:0}
+.do,.dont{border-radius:12px;padding:20px}
+.do{background:var(--ok-soft);border:1px solid #cfe9db}
+.dont{background:var(--warn-soft);border:1px solid #f3d6c6}
+.do h3{color:var(--ok)} .dont h3{color:var(--warn)}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:8px}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p{margin:10px 0 0;color:#3b3848}
+.timeline{position:relative;padding-left:26px}
+.timeline:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl{position:relative;margin-bottom:16px}
+.tl:before{content:"";position:absolute;left:-23px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--mint);border:2px solid #fff;box-shadow:0 0 0 2px var(--accent)}
+.tl b{display:block}
+footer{color:var(--muted);font-size:14px;padding:40px 0 60px;border-top:1px solid var(--line);margin-top:48px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.show{opacity:1}
+@media (max-width:600px){.slide .body{padding:0 16px 18px}}
+
+.brand{background:#fff;border-bottom:1px solid var(--line)}
+.brand .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 24px}
+.marks{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mark{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;letter-spacing:-.01em}
+
+.mark{color:var(--accent);text-decoration:none;min-height:44px}.mark:hover{color:var(--ok)}.mark:hover span.lbl{text-decoration:underline}.mark img{display:block}.mark.ly img{border-radius:8px}.agtile{width:44px;height:44px;border-radius:10px;background:#000;display:grid;place-items:center;overflow:hidden}.agtile img{width:44px;height:44px}
+.x{color:var(--muted);font-weight:400}
+.brand small{color:var(--muted);font-size:13px}
+/* chat */
+.fab{position:fixed;right:20px;bottom:20px;z-index:20;background:linear-gradient(135deg,#0d3d2f,#1a5c46);border:1px solid var(--mint)!important;color:#fff;border:0;border-radius:99px;padding:14px 20px;font:inherit;font-weight:600;box-shadow:0 8px 24px rgba(7,26,17,.35);cursor:pointer;min-height:44px}
+.chat{position:fixed;right:20px;bottom:84px;z-index:21;width:min(420px,calc(100vw - 24px));height:min(620px,calc(100vh - 110px));background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px rgba(7,26,17,.25);display:none;flex-direction:column;overflow:hidden}
+.chat.open{display:flex}
+.chat .hd{background:linear-gradient(135deg,#061510,#0d3d2f 55%,#1a5c46);border-bottom:2px solid var(--mint);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.chat .hd b{flex:1}.chat .hd button{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.m{max-width:88%;padding:10px 13px;border-radius:12px;font-size:15px;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
+.m.u{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:4px}
+.m.a{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.m.a ul{margin:4px 0;padding-left:18px}.m.a p{margin:0 0 6px}.m.a p:last-child{margin:0}
+.m.sys{align-self:center;background:var(--ok-soft);color:var(--ok);font-size:13px;padding:6px 10px}
+.chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:8px 12px 2px;background:#fff}.chips button{flex:none}
+.chips button{border:1px solid var(--line);background:var(--accent-soft);color:var(--accent);border-radius:99px;padding:6px 11px;font:inherit;font-size:13px;cursor:pointer}
+.inp{display:flex;gap:8px;padding:10px 12px 12px;background:#fff;border-top:1px solid var(--line)}
+.inp textarea{margin:0;min-height:44px;max-height:120px;font-size:16px}
+.inp .btn{align-self:flex-end;min-height:44px}
+.builder{border:2px solid var(--mint);background:linear-gradient(180deg,var(--accent-soft),#fff);border-radius:14px;padding:20px;margin-bottom:18px}
+.builder h3{color:var(--accent)}
+.builder textarea{min-height:130px;background:#fff}
+.status{font-size:14px;color:var(--muted);margin-left:6px}
+.slide .mini{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+.slide .mini button{border:1px solid var(--line);background:#fff;color:var(--accent);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.ai-only{display:none}.ai-on .ai-only{display:revert}.ai-on .ai-off{display:none}
+@media (max-width:600px){.chat{right:12px;bottom:76px}.fab{right:12px;bottom:12px}}
+@media print{.fab,.chat,.brand small{display:none}}
+
+.navyt{color:#c4302b!important;font-weight:600}
+.tabs{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;min-height:44px;color:var(--muted)}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.steps{counter-reset:st;list-style:none;padding:0;margin:0}
+.steps > li{counter-increment:st;position:relative;padding:16px 18px 16px 64px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+.steps > li:before{content:counter(st);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;background:#c4302b;color:#fff;display:grid;place-items:center;font-weight:700}
+.steps b.ui{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-weight:600;white-space:nowrap}
+.steps li.key{border-color:#c4302b;box-shadow:0 0 0 1px #c4302b}
+.vis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.vis div{border-radius:10px;padding:12px 14px;font-size:14px;border:1px solid var(--line)}
+.vis .yes{background:var(--ok-soft);border-color:#cfe9db}.vis .no{background:var(--warn-soft);border-color:#f3d6c6}
+
+.hello{background:#fff;border-bottom:1px solid var(--line)}
+.hello .wrap{display:flex;gap:22px;align-items:flex-start;padding:26px 24px}
+.hello img{width:88px;height:88px;border-radius:50%;flex:none;border:3px solid #fff;box-shadow:0 0 0 2px var(--mint)}
+.hello .msg{flex:1;max-width:820px}
+.hello .greet{font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:700;color:var(--accent);margin:0 0 6px}
+.hello p{margin:0 0 10px;color:#2a3d35}
+.hello .disc{background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.4);border-radius:10px;padding:10px 14px;font-size:15px}
+.sig{margin-top:12px;line-height:1.4}.sig b{display:block;color:var(--accent);font-size:17px}.sig span{color:var(--muted);font-size:14px}
+@media (max-width:600px){.hello .wrap{flex-direction:column;gap:14px}.hello img{width:72px;height:72px}}
+@media print{nav,.toolbar,textarea,.btn{display:none}.slide{break-inside:avoid}.slide .body{display:block}header{background:#0d3d2f;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<div class="brand"><div class="wrap">
+  <div class="marks"><a class="mark ly" href="https://www.lyfshilp.com" target="_blank" rel="noopener"><img src="data:image/webp;base64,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" alt="Lyfshilp Academy logo" width="48" height="36">Lyfshilp Academy</a><span class="x">×</span><a class="mark ag" href="https://www.agilityai.co.in" target="_blank" rel="noopener"><span class="agtile"><img src="data:image/webp;base64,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" alt="Agility AI logo" width="44" height="44"></span>Agility AI</a></div>
+  <small>Prepared for the NSRCEL WSP 6 founder cohort</small>
+</div></div>
+
+<div class="hello"><div class="wrap">
+  <img src="data:image/webp;base64,UklGRpARAABXRUJQVlA4IIQRAABwSQCdASqwALAAPlEkjkWjoiETOQYYOAUEsoBqJEmpu3bCy/67InpX3BXO0enTezd6bv0n0FdBPCvyNe5fc3l+9b+Y/1g/eeePhD8lNRf2J/r/TKiluEfAH+38TPWMuweR59K9gr9H+jH/3/6n0f/WH7Q/Al+u3WpNzHutAQaijlopBdMag6Hh7m6kNqkyHVn3/7Vg5q92U9WioN8d+dpU81nj01VXI7qsZyG1OadJu5hRzp+WPbVtANbvmppp+8IzP4wUAZvMoh9UkNWAOtETT+2lGCHWjzUL6iG6+ONor3ndEsmgTImoSmljiO5vtoOWDpesmphjReb89/B0dWqudn8tNYgc1YEP98Vbia4fjXo1ynP6NjNxXE76DlIZch2HZYYMi8uUArYNNvvH/GlCxG2dQTr73ILqj08ITc02kDQEajNnPT4M7qUfOgUL8Dby+SfoOIhPJ/hLQnGYwq/LKHFSrVw9CEFyOoss/TsYvY9XyLvTYaTeIo78wA92G9jwQmXY4VvVeBHMRM6j1HCcB7UQm0YRNdWJ5wvuepRAo1xBQgCB+K/rSHCfzCqJrBxBauyV4vqYOUkTghovt8xD3YGyNFlMNJd9VjWH/+sYqQFwTIi3zuyPLPVMxzK0n46N8HhOSV7cShdaHtWWmM/xxwRq8Lu2XaoOBT0OSy7POW4TNLb2q9SG3yubILYKeBbzI9G/sJTL9f1Ykm6llv1cmpefd//xcHKwMNMzM+d81786DTsfFypcCwmrvD8NiDyemGGZWgyetec2zqnRTp+IfMHVgAD+/cCAGMvP1Sqbdhx+RGMmfJhUsfpb6VCI19Mtow/IbaoFdp+gemTxhot7ZdRrtmylDnofU15DDPRGdPunan9hdESA1hFtTWVjzFD9eAE4pboaFrXH1VaHzTEW5UfqMpiUXmX5tocYHjb1NKOT7VUyFqgAAYCWBUP2lQNJsjtTuxzqMbTOJDZYJlinTnzz8xLxlrP2AGKsMFFaHBIQquVdxO6ePlD67jw0CIfnK8cUr0l/IaqT583TExP7gCrTNZL3+CvBDJ1WScQC0ZZsZ/E++dtElhw3JRnAsce2VbcetIBnz/VrXOB4qRJN6qfO4xbOHafKnRtp03fQBbxTd2GVAvYgP7zCGX/ZU0MDb76j4Zr84HXkME4pkpskzvzmpaNAte2B8j92UBxO+5xpLfI9tXDdcQZ+UY3VvCQNLqv4gc4wVCnkSxADe0v3ID4Xatz8q5PnPWnCVJFxfJePc9p96f4iu6rBlSXLLOFagPChUJ7A5eKKltu8QzveBWfWsRJuOwRR5z156ZaU6JpOrSAcfnVJjlivxLTtMuwU68rrykq3T4EiwdN/6e+eAAZNZnsHNC2T4O3LoSQ5Zs9ABqurw/GB999BjlfZj53m8cubBJijyAqYMSRcDjdR43rPrOPRC3AGwB7lDQ1No7+TydoNtziBzyu6Z0EL/C3q764hSXpU7EHbfWyywWU67BWZ4pkfS4rjS8bTUPguIH3Ibb81kvVLlBvnznaoM3+Jzd1M267ACFm2GasJZzAc22M2M4fb/aCvSVJMYUBWRQKaef6EMEJrI7AMjl/iEdMQ1ZZ8RoonR87IJm4MKz+kic7Fkj/m+DhajKxmdtm4YGlF06/Nzs/SZh2eBgU/C6ojN6YY5h3IQYjQuzzaBW9maVTBWYo1X2X5BI3erMnFi2hzkbc5SqvSYTQwwGUOtwAYTWHu/WmnOzOUB8uFkj/wPWx2g+Yr5SJNWWhTmcFk7G5XOkHYECSsltXrjwVY1PtebbPiJ7olx/xuFHEiRFHV4Fb6QFwPePvk1jJr/RHTtnkkvmYbR5IvvqKUs2YUl8jzIjCCk2X8GLeABP8U03gKN9xJoMHylOaYpWhO0MoeGhyp+CsMtGGPmg2EzGNBeJzPLCiO36/v+iEuChnVaV3hyzimzIL+Gbvn9+RbI85Reu23T8CqoW0LT+Q9fv+zw04Mwa48t5fU/7LjpSNNRHx3aiVTBTdrKCYZuU3SGHYtlRId0CWcLDLj+wHBDF4yTSlxe6dewz/pmIWY3gDA4QwOMX8ZKg44NTLAHhw+pqzfTzsmDE6xXDfACHcOekcnUYu2CNLGtXIkKCujNCRUJwyveTyrpiRYrhqoLpVzKjnX0cd/UMwIhIhUcPCkx7v5I+2OYm2Q0AmGfJF8gVY4DESGKGNsRmZbEO8SxPjQJb/qqfY4Jz5DCbeFfOrYdBxTrl/BzQP3DfKJvfjg4GuEFxMnqlvijvn2ChMayKm5CHIlwFG+/ObiwORvAg96YgcAENWSLQpZDTD7Eau2seJWLTxsiU/WgtNc19ltcsb+rnJgnJH8aKML9cHb0SRb/4HkGhgWeyaCs3HLgunNYHZoWy9epSNbBFCDY6TbhLKb48c6WNjf1DD/7zGX+f6goy/D3D/DTdfDLm2RoFSlEJY7hEXUHHYOsRQLajPCD4x4sWidgumOpEBekeR2WCPzUArIhcS0IKFX7P257xOUBfca5JRCHA7rf0XTUUJGnDdk+oBIDUnlyN3o9REhDVwEkIDoBVat5qzpFAJumZpImoz3EPcnpTqBuMDqomxQhx9AaOnhhCfdf748Tyamv0cEZH9TKkjVAMr3mD0BaxDEbs3T6buPOB1hU3lNYexNxEelnjstHLuy4W0yLFdKcZaOTsO+vrz/7hruAPKqpNTzTlSzKgxVKOy3Dzyhu3iKinpCrF2xAQEyeIxsyVCvjqHj7wP87oqZhTPuDSXEL4IBqss0+W9/6YiRDQrPO6Pcza2D+5ArHI0T9ESl3TvhrxXNV59dTkAiHp51Lntqsrs2yzGvOE9NmqrnkUa8F95KOeypTTqkmsUAqRLEgdJUpdIiLc3PAIkS5lv5PaMThguiNrtaI7vUcSN+z18BzphyIf5MD4gR8HznXaJDY+UwZYf24AN4jxg5Jfli5syvrak/HdL0DWu493qk6+Rb5plt0D3U5YCCtI+N6MFfIpFMa7ZleDSB3yCjeZsvJoxa8HuJDqv/v+m7pUFh3vsaArR6ysBd1qPRiqFRKH+s+TAU+gqGL7ASmMy5Z2KeG1Zw8Ayv883fxCRd5fInFuJ21/YH7lwrv+CMODaWoIx0xtpxLRV6809yD/K+3R4ii5tsN6f5LycdmjchWz4FQwQ4hf7Kcd2jRCAnHq2zbJ9vMg4ABc0lHL+v13+eGT8wL7Do7PQDLv6Tx/sSbnDAMzRYkbbbsjypfoEssqfgOPRKm0oeMBmSEmPu/vSojqD97ItdZqdLqJT2daaeHDijAzhiUWHqlO59u5C5EAF0TmmnN51sUl/3aZJYHC5Y6KNKPINoyZN2dRp6VCnLz5SJuYaSIMWn4lDQYtbbYzre5/ut0ppf9fNA57/9KTLDm4pbxJBNxYAhj6gwhTlcDPMIk37xYxBVgEzw1MY92Ju1ih4OlQSNh59VgEkDLRCC3grJelFSwLZRswsY87IzLd/KZUp62z37ARSMBFE/RttuzW5a5Ad2bN5+LNC2VtF2xfR89Jh9zjHyYqU+OG4dVjGYc/BS8/VCbizvDBVC1vC1s6VtiNwPlWkabCmkd8DbIZn/dT61ce4yfOMe0EB/d+dnI8dHFIO/r1Yv89SjSK+X0EkjLogJMdXWRrgPgx623EdmoozfKb1MEXMTYFsyurpf4QkRj3eyVKHlezarNW5j8tVT57tWlXnQFrgznif47tVkfyCdVUeYj4Tj5fhm5B0PSHM/deh3GJLSm/XNo/a/t3m8LdupCZa9uRMg/z5Y+U0hmwOr/uQ/lDG7HD+ujH+YACQ+17EAADj/HBNIWLgIwBzrsWJnLPZbQFfdrDDw/GE9eBWWWz2Etd914G8SBATxjnJHpUfYmXv6WW6YV8eG/0BOw9sPWDe3Dmp+5/RfN9/9REkhTDht5yQdlD9rr4rtnP++xu+sh+AXrqxTorJGDsMLSGU5Ecu7YfH5mt8HI2FWPU+9reQW1HSYN4C6Lwoc8hAl8Puylcg1n95iyDIl7AiLPWXnJWlFuG7v1fOXCv6/L9jp9AhmThtlMHDCnwCqosBlL4hIK3wm4umEoPC94qqHU855awEPCdpT0i0udRqieXTGKRmp5hCH6rTA/Pvtxk1mKLn29BzXecP4dVBXsW7mjfexKEiGttJWcdvRI5jp4BeKxBDb38SISVvUoE+tuarTP3eODhYBd3yrQYXozGkACqxLSucNkmyZKc4nfQmU5GW9aUa+PBSdzDEH2l7dxABqDjpZlqedbRs7TtKWg9SQ1Oa+eeTDWIojS+kyh5zSHyuPesl2S0xKkPCtRzvUElz/K4LPuSWmCJ4Wn6xT5+JfZdxbHUKlDuLK5AYy8ENbcgEDmGIGQQMIRD6BKX2wElE4JwM60W5Ar7Too2BfZevd0kXGNwM1DQs9U7N8eQd0u8cpK0PZ/O0QfSKizaB0HH9apOcjFqwK/OplcSacTYM/e9VApSXfFwaCubn2z3bumv7hTu5hRuZ2I9UwbMLw9Au6NlaolIWGI7f55kW8JPpujeVliYwEM6Rf0Y5u0rzOLwrhN27hLHxBJ7WKYRJWnMwmfyBLI861cR5j1t1wjtD1Hy1zfGHYOT0TPosO99wTqTX18yjD/TNWoMw7rYX2oMizVO5BersJTAwSYE0UK6hWNbR8NwQHHtQf+sg293rMQUeoLctH1hFQnqjemktyhm7Ik06FWlhZbl/J8lFO/0CEN1WHRAuh6nJ+DT8UUR4dFDI/7CnJA3TR8Nz2yMRSFd3dSLRbGAEnCwBvI/JHAR2c4ptkFIcRd//t78yRV7CS2wTMDKKwMr+pUfQoZpYHRlM++tGCJ3Otx99+PtoELbvkCoTG4yu5qBbL2rAOp41I3fWu2WFeB9/0CMH/5ERTkExf4cv2D3rB/BsWZ0fkuDtU6PqTleMVwG2mbw1PUXaumK22a0Z3m/i38WHmuU2Aqmrc7jEDqi2cJBJLAtIqp7xuLCaYuaKmi//6FmvTbi//3Yadjiq8S+w+4Yu1o+BG/iHLc2w1kUfLI7fWs/JoP3ld1BAOOsq4kv9gW2EErCjqSfm3Esxgb0y7tiOS9+Gb9KEfW6pvczUl12LSXTpcEj9OI2eOO/S0xNlHOJdzKXGydU9u0U0skFNKBFVVCKKg2JMRgyoyIjOEOcFQd+U7QHHHnFOVFJxcX/+PcBWq6RVcsWfaFHdrPtxUH++0RHvxYEoIN/qcd71i7CpzwBx1v77zK8LzHi3Tnsg5S9NpoQlzalO7ExwOvmruwRkONPkQxjoJVpSznBEXuUJopzL+uTqEJdE5E///Ks+wBtv1i+8kNMKpnSRpvvTt3aXR+6pvuPpsRdu3oswEvmF3wNk+y5CYRcUcq7kNTKJvLBKCR5drCuCVDVUGRAODU+V1b0hVvV0VaoIw+PvI1ZfCO3h0n4Od8utARUU5H1lVli7BRifN/N065059bgx2vIoN+83lpTSm9tsbKW0SbovAjDkyhsVvqx44QUIr7L9/7Jf47svzA30+fw6UgfoG5DsnUMm41ewrt2B0peVa/IKrZzYLebaYzNYNdzbtcHkT/Bu0Nox6nBXNInzeR1zKOveZDy+D0JvBrMAEHlmTj3O0bkCVv8pan6T1BS4B3DvELexUN2hqqZPdx4ihIj7Nuogur0noBFhR8crHDm8g23j/Agb4T6fzaW2NTt2zTg0dNZAPlyDZktM3EZIsNd/xeW37k88iEfJ+u5n+R5g0xYmNkfzltQlZWpVnlV/e+Bo97i2zgICb3xFII3VGwIqgMAjLMX0kV4/dVFCF2GtHH/AJzNavlPausECcxAAA3YbxGwmNuxo5m+7Vu+3G/RysqIu+eMvJBJFrsPha5HgezfbgEoYoyP6FgwgyFFODTPlzZaimEi7PRvvRqmqvczmRD6M5gW/EmKvEw7q5zAGsMb2F9qn4gQnOp7iKPn85l9Hie30WixTbroLogT6jw45Hr/RBLGgAAA==" alt="Shreya Sinha" width="88" height="88">
+  <div class="msg">
+    <p class="greet">Hi, dear fellow founders! 👋</p>
+    <p>I created this guide for myself, and I'm sharing it with you in the hope that it helps you too. It's based on our Zoom briefing and the email we all received. It's meant to help us structure our thoughts and go through the questions that have already been answered.</p>
+    <p class="disc"><b>Please note:</b> this is <b>not an official NSRCEL document</b>. If you have a specific query, please reach out to the NSRCEL team directly, for example through the Slack Q&amp;A channel.</p>
+    <div class="sig"><b>Shreya Sinha</b><span>Co-Founder, <a href="https://www.lyfshilp.com" target="_blank" rel="noopener">Lyfshilp Academy</a> &amp; <a href="https://www.agilityai.co.in" target="_blank" rel="noopener">Agility AI</a> · NSRCEL Women Startup Program (WSP 6)</span></div>
+  </div>
+</div></div>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">NSRCEL IIM Bangalore · Women Startup Program (WSP 6)</p>
+    <h1>Midpoint Grant Pitch: Founder Guide</h1>
+    <p class="lede">Everything from the grant briefing session and the official email in one place: what to submit, how you'll be judged, and a slide-by-slide deck blueprint. <span class="ai-only">Ask the assistant anything, or let it draft your deck.</span></p>
+    <div class="countdown" id="countdown">Deadline: 15 December, 5:00 PM IST</div>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#glance">At a glance</a>
+  <a href="#eligibility">Eligibility</a>
+  <a href="#submit">What to submit</a>
+  <a href="#youtube" class="navyt">▶ YouTube upload</a>
+  <a href="#judging">How you're judged</a>
+  <a href="#deck">Deck blueprint</a>
+  <a href="#money">Ask &amp; use of funds</a>
+  <a href="#financials">Financials</a>
+  <a href="#dos">Do's &amp; don'ts</a>
+  <a href="#faq">FAQ</a>
+  <a href="#plan">7-day plan</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- AT A GLANCE -->
+<section id="glance">
+  <h2>At a glance</h2>
+  <p class="sub">The short version, if you read nothing else.</p>
+  <div class="grid g4">
+    <div class="card stat"><div class="big">15 Dec · 5 PM</div><div class="lbl">Form closes. Form, deck and video all go in together.</div></div>
+    <div class="card stat"><div class="big">1 shot</div><div class="lbl">One submission per venture on <b>Accubate → Funding</b>. No resubmission, no extensions.</div></div>
+    <div class="card stat"><div class="big">8 ventures</div><div class="lbl">Grants of ₹7 lakh (5 ventures) and ₹5 lakh (3 ventures), as described in the session</div></div>
+    <div class="card stat"><div class="big">Up to ₹17L</div><div class="lbl">Total possible: this round plus up to ₹10L at the endpoint round</div></div>
+  </div>
+  <div class="note">
+    <b>The format:</b> a <b>recorded</b> pitch video, not a live pitch. Share your screen with your deck (Zoom or PowerPoint recording) and talk through it. <b>Maximum 5 minutes. Longer videos get negative marking.</b> Upload to <b>YouTube as an unlisted video</b>, put the link in the form, and also upload the same deck in the form. The deadline is firm.
+  </div>
+</section>
+
+<!-- ELIGIBILITY -->
+<section id="eligibility">
+  <h2>Eligibility check</h2>
+  <p class="sub">Every item is mandatory according to the email. Tick them off as you go. Your ticks are saved in this browser.</p>
+  <div class="progress"><div id="eligBar"></div></div>
+  <div data-list="elig">
+    <label class="check"><input type="checkbox"><span><b>I've had at least one portfolio call.</b> Without one you are <i>not eligible</i>, "straightforward", per the programme team.</span></label>
+    <label class="check"><input type="checkbox"><span><b>I've been actively engaged.</b> This counts in the decision. It means reaching out to your portfolio manager, talking to mentors and using programme support, not just attending sessions.</span></label>
+    <label class="check"><input type="checkbox"><span><b>Monthly Checkpoint Forms</b> submitted (Accubate → View profile → Updates)</span></label>
+    <label class="check"><input type="checkbox"><span><b>Monthly EDI/VDI Forms</b> submitted</span></label>
+    <label class="check"><input type="checkbox"><span><b>Quarterly Focus Area &amp; Theme Form</b> submitted</span></label>
+    <label class="check"><input type="checkbox"><span><b>Workbook and Milestones</b> updated, with accurate and current data</span></label>
+    <label class="check"><input type="checkbox"><span><b>Incubation Agreement and legal documents</b> submitted, with nothing pending or awaiting correction</span></label>
+    <label class="check"><input type="checkbox"><span><b>My entity is a Pvt Ltd, LLP or OPC</b>, or I have filed for incorporation and hold the <b>acknowledgement</b>. "Just talking to the CA" doesn't count. You can pitch while incorporation is in process, but money is only disbursed once you're registered, and they'd rather not wait past the March financial-year end.</span></label>
+    <label class="check"><input type="checkbox"><span><b>Non-profit / Section 8?</b> You are judged on beneficiaries, partnerships and funds received, plus a roadmap to sustainability, not on revenue.</span></label>
+  </div>
+</section>
+
+<!-- WHAT TO SUBMIT -->
+<section id="submit">
+  <h2>What goes into the form</h2>
+  <p class="sub">One form contains everything. There are no other forms.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>🎥 Pitch video</h3>
+      <ul>
+        <li>Screen-share your deck and narrate it, the way you'd pitch a client on a call.</li>
+        <li>Upload to <b>YouTube</b>. Any account is fine, including a personal one. They just need a link that always works. <b>No Google Drive links.</b></li>
+        <li>Set it to <b>Unlisted</b> and make sure the link opens for anyone who has it. Never uploaded a video before? Follow the <a href="#youtube">step-by-step YouTube guide</a>.</li>
+        <li>Name it: <code>Full Name_Venture Name_Pitch for WSP6 Grant</code></li>
+        <li><b>5 minutes maximum.</b> Going over means negative marking. Recorded, not live.</li>
+        <li>Use <b>one deck</b>, the same one you upload. One or two supporting slides are fine.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>📝 Form questions to prepare</h3>
+      <ul>
+        <li>Why do you need the grant?</li>
+        <li>The key metrics you are tracking</li>
+        <li>Your current stage and status</li>
+        <li>Steps you've taken in the <b>last 3 months</b> (since joining) to build or strengthen the venture</li>
+        <li>The impact if the grant is awarded</li>
+        <li>Your milestones update</li>
+        <li>Pitch deck upload and YouTube link</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>🧭 How to submit (from the email)</h3>
+    <ol style="margin:8px 0;padding-left:20px">
+      <li>Log in to your <b>Accubate</b> account.</li>
+      <li>Go to your company profile and open the <b>Funding</b> tab.</li>
+      <li>Choose <b>"Yes"</b> for funding in the <i>WSP6 Incubation (Track-1): Grant Application Form</i> and complete it.</li>
+    </ol>
+    <p style="margin:6px 0 0;color:var(--warn);font-weight:600">You can submit only once and can't resubmit, so finish everything before you press submit.</p>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>🎯 What the video must cover (official list)</h3>
+    <table style="margin-top:8px">
+      <tr><th>Email asks for</th><th>Where it goes in the deck</th></tr>
+      <tr><td>Progress and achievements during incubation: milestones, traction, growth</td><td>Slide 11 (WSP roadmap) and slide 10 (traction)</td></tr>
+      <tr><td>Product–market fit: the problem, target audience, how you solve it</td><td>Slides 2–5</td></tr>
+      <tr><td>Customer challenges and feedback: pain points and the impact you've created</td><td>Slide 2 (problem story) and slide 10 (testimonials or LOIs)</td></tr>
+      <tr><td>Growth potential and scalability: future plans, revenue targets, how the grant helps</td><td>Slides 8 and 11</td></tr>
+      <tr><td>Team strengths and credibility, including recognitions and awards</td><td>Slide 9</td></tr>
+      <tr><td>Future projections and traction: revenue, customer acquisition, key metrics</td><td>Slide 10</td></tr>
+    </table>
+  </div>
+  <div class="toolbar" style="margin-top:16px">
+    <button class="btn ghost" onclick="copyNaming()">Generate my video title</button>
+  </div>
+  <div id="nameGen" style="display:none" class="card">
+    <div class="grid g2">
+      <label>Your full name<textarea id="nmName" style="min-height:42px" placeholder="e.g. Priya Sharma"></textarea></label>
+      <label>Venture name<textarea id="nmVenture" style="min-height:42px" placeholder="e.g. GreenLoop"></textarea></label>
+    </div>
+    <p style="margin:12px 0 0"><b>Title:</b> <span id="nmOut" style="font-family:monospace">Full Name_Venture Name_Pitch for WSP6 Grant</span> <button class="btn" style="padding:6px 12px;margin-left:8px" onclick="copyText(document.getElementById('nmOut').textContent)">Copy</button></p>
+  </div>
+</section>
+
+<!-- YOUTUBE -->
+<section id="youtube">
+  <h2>▶ How to upload your pitch video to YouTube</h2>
+  <p class="sub">For first-timers. It takes about 10 minutes plus processing time. All you need is a Google account (your Gmail works).</p>
+
+  <div class="note"><b>Before you start:</b> your video file is ready (for example <code>pitch.mp4</code>, exported from your Zoom or PowerPoint recording), it runs <b>5:00 or less</b>, and you have the title ready: <code>Full Name_Venture Name_Pitch for WSP6 Grant</code>.</div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-yt="desk">💻 On a laptop</button>
+    <button role="tab" aria-selected="false" data-yt="phone">📱 On a phone</button>
+  </div>
+
+  <div data-ytp="desk">
+    <ol class="steps">
+      <li><b>Open YouTube and sign in.</b> Go to <a href="https://www.youtube.com" target="_blank" rel="noopener">youtube.com</a> and click <b class="ui">Sign in</b> (top right) with your Google account.</li>
+      <li><b>Create a channel, only if asked.</b> If this is your first upload, YouTube asks you to create a channel. Accept your name as shown and click <b class="ui">Create channel</b>. You don't need a company channel, a personal one is fine.</li>
+      <li><b>Click Create → Upload video.</b> At the top right, click <b class="ui">+ Create</b> (camera icon with a plus), then <b class="ui">Upload video</b>. YouTube Studio opens.</li>
+      <li><b>Choose your file.</b> Click <b class="ui">Select files</b> or drag your video into the window. It starts uploading straight away.</li>
+      <li class="key"><b>Add the title.</b> In <b>Details → Title</b>, type exactly: <code>Full Name_Venture Name_Pitch for WSP6 Grant</code>. The description is optional, and a one-line summary of your venture is fine.</li>
+      <li><b>Audience: "No, it's not made for kids".</b> Scroll down to <b>Audience</b> and select <b class="ui">No, it's not made for kids</b>. This field is required. Then click <b class="ui">Next</b>.</li>
+      <li><b>Skip "Video elements" and "Checks".</b> Click <b class="ui">Next</b> on the Video elements screen. On Checks, wait a moment and click <b class="ui">Next</b> again.</li>
+      <li class="key"><b>Visibility: choose UNLISTED.</b> Select <b class="ui">Unlisted</b>. Anyone with the link can watch it, but it won't show up in search. This is what NSRCEL asked for.
+        <div class="vis"><div class="yes">✅ <b>Unlisted</b>: evaluators can open it with the link</div><div class="no">❌ <b>Private</b>: evaluators get "Video unavailable"</div><div class="no">⚠️ <b>Public</b>: anyone on YouTube can find it</div></div></li>
+      <li><b>Copy the video link.</b> The visibility screen shows a <b>Video link</b> (like <code>https://youtu.be/AbCdEf12345</code>). Click the copy icon next to it, then click <b class="ui">Save</b>.</li>
+      <li><b>Wait for processing to finish.</b> YouTube needs a few minutes, longer on slow internet. Don't close the tab until the upload reaches 100%. Lower quality appears first and HD follows later, which is normal.</li>
+      <li class="key"><b>Test the link in a private window.</b> Open an Incognito or Private window (<b class="ui">Ctrl+Shift+N</b> on Windows, <b class="ui">⌘+Shift+N</b> on Mac), paste the link and press play. If it plays there without signing in, the evaluators can watch it too.</li>
+    </ol>
+  </div>
+
+  <div data-ytp="phone" hidden>
+    <ol class="steps">
+      <li><b>Open the YouTube app</b> and make sure you're signed in. Tap your profile picture to check.</li>
+      <li><b>Tap the + button</b> at the bottom of the screen, then choose <b class="ui">Video</b> (or <b class="ui">Upload a video</b>). Allow access to your photos or files if asked.</li>
+      <li><b>Pick your pitch video</b> from your gallery or files. If it asks to make a Short, tap the option to upload it as a <b>regular video</b>, not a Short.</li>
+      <li><b>Tap Next</b> (skip filters and trimming) to reach the details screen.</li>
+      <li class="key"><b>Add the title:</b> <code>Full Name_Venture Name_Pitch for WSP6 Grant</code></li>
+      <li class="key"><b>Tap Visibility and choose Unlisted.</b> Don't choose Private.</li>
+      <li><b>Select an audience</b>: tap <b class="ui">No, it's not made for kids</b>, then tap <b class="ui">Upload video</b>. Stay on Wi-Fi until it finishes.</li>
+      <li><b>Copy the link.</b> Go to <b class="ui">You</b> → <b class="ui">Your videos</b>, tap <b class="ui">⋮</b> next to your video, then <b class="ui">Share</b> → <b class="ui">Copy link</b>.</li>
+      <li class="key"><b>Test it:</b> paste the link into a browser where you're not signed in, or send it to a friend, and check that it plays.</li>
+    </ol>
+  </div>
+
+  <h3 style="margin-top:24px">Final check before you paste the link into Accubate</h3>
+  <div data-list="yt">
+    <label class="check"><input type="checkbox"><span>The title matches <code>Full Name_Venture Name_Pitch for WSP6 Grant</code></span></label>
+    <label class="check"><input type="checkbox"><span>Visibility is <b>Unlisted</b>, not Private</span></label>
+    <label class="check"><input type="checkbox"><span>The video length shown is <b>5:00 or less</b></span></label>
+    <label class="check"><input type="checkbox"><span>The link plays in a private or incognito window</span></label>
+    <label class="check"><input type="checkbox"><span>The link is a YouTube link (youtu.be/… or youtube.com/watch?v=…), not Google Drive</span></label>
+  </div>
+  <div class="note warn"><b>After you submit, don't touch the video.</b> Don't delete it, make it private or re-upload it, because that breaks your link and NSRCEL doesn't allow resubmission. Fix mistakes <i>before</i> you submit the form.</div>
+  <details class="faq" style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">Troubleshooting</summary>
+    <ul>
+      <li><b>"Video unavailable" when testing:</b> it's set to Private. Open YouTube Studio → Content, click the visibility of your video and change it to Unlisted.</li>
+      <li><b>Stuck on "Processing":</b> wait 10–20 minutes. Large files take longer. Exporting at 720p or 1080p keeps the file small.</li>
+      <li><b>Wrong title:</b> open YouTube Studio → Content → click the video title → edit → Save. The link stays the same.</li>
+      <li><b>No "+ Create" button:</b> you're not signed in, or you're in a restricted account (some office or school accounts block uploads). Use a personal Gmail account.</li>
+      <li><b>Video is longer than 5:00:</b> trim it in YouTube Studio → Content → video → Editor → Trim, or re-record. Overlong videos get negative marking.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- JUDGING -->
+<section id="judging">
+  <h2>How you'll be judged</h2>
+  <p class="sub">The panel includes the programme team, the evaluation team, mentors, industry experts and external evaluators.</p>
+  <div class="grid g4">
+    <div class="card"><span class="pill">1</span><h3>Founder–market fit</h3><p>Why are <i>you</i> the right person to build this?</p></div>
+    <div class="card"><span class="pill">2</span><h3>The problem</h3><p>Is there a real problem or need? A lifestyle or niche product counts if the need is real.</p></div>
+    <div class="card"><span class="pill">3</span><h3>Feasibility</h3><p>Can you, your team and your tech actually deliver it?</p></div>
+    <div class="card"><span class="pill">4</span><h3>Progress in the programme</h3><p>What moved in the last 3 months, including your growth as a founder. This often <b>breaks ties</b> between similar ideas.</p></div>
+  </div>
+  <div class="note">The deck should <b>stand on its own</b> without your voice, because evaluators sometimes read the deck separately. Your voice then adds the supporting facts. Content and progress matter more than design, though a consistent visual theme helps.</div>
+</section>
+
+<!-- DECK -->
+<section id="deck">
+  <h2>Deck blueprint: 12–13 slides</h2>
+  <p class="sub">Keep it to 10–13 slides including the title and thank-you slides. Combine slides where it makes sense. What matters is covering every point, not giving each one its own slide. Open each card to see the guidance, then draft your content in the box.</p>
+  <div class="builder">
+    <h3>✨ Draft my deck with AI</h3>
+    <p class="ai-only" style="margin:4px 0 0">Tell the assistant about your venture: paste your existing deck text, website copy, numbers, programme progress and how you'd spend the grant. It drafts all 12 slides following NSRCEL's guidance and puts each draft into the boxes below, where you can edit it.</p>
+    <p class="ai-off" style="margin:4px 0 0;color:var(--muted)">The AI deck drafter and assistant work in the published link of this guide (on claude.ai). In this offline copy you can still draft each slide by hand below.</p>
+    <div class="ai-only">
+      <textarea id="brief" placeholder="e.g. Venture: … | What we do: … | Customers & problem: … | Traction (revenue, users, pilots, LOIs): … | Where we were when we joined WSP vs now: … | Team: … | Awards: … | Pricing & business model: … | Competitors: … | Next 6 months: … | Grant ask & how we'd spend it: …"></textarea>
+      <label style="display:flex;gap:8px;align-items:center;margin:10px 0;font-size:14px"><input type="checkbox" id="overwrite" style="width:18px;height:18px;accent-color:var(--accent)"> Overwrite slides I've already drafted</label>
+      <button class="btn" id="draftBtn">Draft all slides</button><span class="status" id="draftStatus"></span>
+    </div>
+  </div>
+  <div class="toolbar">
+    <button class="btn" onclick="toggleAll(true)">Expand all</button>
+    <button class="btn ghost" onclick="toggleAll(false)">Collapse all</button>
+    <button class="btn ghost" onclick="exportOutline()">Copy my draft outline</button>
+    <button class="btn ghost" onclick="downloadOutline()">Download outline (.txt)</button>
+  </div>
+  <div id="slides"></div>
+  <div class="note ok"><b>Reference decks recommended by the programme team:</b> simple, with few words, yet complete.
+  <ul>
+    <li><b>Airbnb (2009 seed deck):</b> <a href="https://slidebean.com/blog/startups/airbnb-pitch-deck" target="_blank" rel="noopener">all the original slides with a slide-by-slide breakdown</a> · <a href="https://www.slideshare.net/slideshow/pitch-deck-airbnb-2009/72719483" target="_blank" rel="noopener">the original deck on SlideShare</a></li>
+    <li><b>DoorDash (2013 Y Combinator Demo Day deck):</b> <a href="https://slidebean.com/blog/doordash-in-yc-demo-day" target="_blank" rel="noopener">the original slides with a breakdown</a> · <a href="https://bestpitchdeck.com/doordash" target="_blank" rel="noopener">the seed deck and the Series A memo</a> · <a href="https://www.ycombinator.com/blog/doordash-from-application-to-ipo" target="_blank" rel="noopener">YC's story, from application to IPO</a></li>
+  </ul></div>
+</section>
+
+<!-- MONEY -->
+<section id="money">
+  <h2>The ask &amp; use of funds</h2>
+  <p class="sub">The selection panel will later check your spending against what you write here.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>How much to ask for</h3>
+      <ul>
+        <li>Ask for a <b>specific</b> amount within the grant size: <b>up to ₹7 lakh</b> (₹5 lakh was mentioned first, then clarified to up to 7).</li>
+        <li><b>Don't mention your seed round</b> or larger raise. It confuses evaluators, who are briefed on the grant size.</li>
+        <li>The grant is released <b>in tranches</b>, not as one lump sum.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>How to allocate it</h3>
+      <ul>
+        <li>Show exactly where each rupee goes. If selected, you'll be held to that.</li>
+        <li>Keep a sensible balance across product and business needs.</li>
+        <li><span class="pill warn">Avoid</span> <b>Capex.</b> Don't put the whole grant into capital expenditure. Minimise it unless it's specifically permitted.</li>
+        <li><span class="pill warn">Not allowed</span> <b>Travel and conference expenses</b></li>
+        <li><span class="pill warn">Unclear</span> <b>Infrastructure / physical setup</b> (e.g. an offline store or studio). The team wasn't sure it's allowed, so leave it out for now.</li>
+      </ul>
+    </div>
+  </div>
+  <h3 style="margin-top:24px">Use-of-funds calculator</h3>
+  <p style="color:var(--muted);margin-top:0">Rough out your split. It totals automatically and warns you if you go over your ask.</p>
+  <div class="card">
+    <label>My ask (₹ lakh): <input id="ask" type="number" value="7" min="0" max="7" step="0.5" style="width:90px;padding:6px;border:1px solid var(--line);border-radius:6px;font:inherit"></label>
+    <table style="margin-top:14px" id="fundTable">
+      <thead><tr><th>Head</th><th style="width:140px">₹ lakh</th><th style="width:90px">%</th></tr></thead>
+      <tbody></tbody>
+      <tfoot><tr><td><b>Total</b></td><td><b id="fundTotal">0</b></td><td id="fundPct"></td></tr></tfoot>
+    </table>
+    <p id="fundMsg" style="margin:10px 0 0;font-weight:600"></p>
+  </div>
+</section>
+
+<!-- FINANCIALS -->
+<section id="financials">
+  <h2>Financials: what they want to see</h2>
+  <p class="sub">Keep financials on the slides light, since the portfolio team does its own due diligence. Be honest and transparent.</p>
+  <table>
+    <tr><th>Include</th><th>Detail</th></tr>
+    <tr><td><b>3-year projection</b></td><td>Revenue and profit forecast. Not 5 years. Note the major drivers.</td></tr>
+    <tr><td><b>Assumptions</b></td><td>Lead-to-customer conversion, market penetration, pricing. Basic, clear maths.</td></tr>
+    <tr><td><b>Unit economics</b></td><td>Customer acquisition cost (CAC), lifetime value (LTV), churn, pricing model</td></tr>
+    <tr><td><b>Burn rate</b></td><td>Show it even if it's high. That is why you need the money.</td></tr>
+    <tr><td><b>Pre-revenue?</b></td><td>Show momentum instead: a signed deal, a letter of intent or a pilot. You don't need to reveal anything confidential.</td></tr>
+  </table>
+  <div class="note warn">The financial projection is <b>3 years</b>, but the <b>roadmap</b> slide covers only the <b>next 6 months</b>. Don't mix them up.</div>
+</section>
+
+<!-- DOS -->
+<section id="dos">
+  <h2>Do's &amp; don'ts</h2>
+  <p class="sub">Straight from the session.</p>
+  <div class="grid g2">
+    <div class="do">
+      <h3>✓ Do</h3>
+      <ul>
+        <li>Open with a story, since it keeps the audience engaged</li>
+        <li>Give just enough information to get them excited</li>
+        <li>Use product screenshots or bite-sized visuals, and show the <b>user journey</b></li>
+        <li>Keep it jargon-free, because a non-technical evaluator may be watching</li>
+        <li>Show competition as a <b>feature checkbox table</b> and position yourself honestly</li>
+        <li>Highlight any IP or innovation (your "magic slide")</li>
+        <li>Mention what you gained from the programme, such as confidence, leadership or mentors</li>
+        <li>Share your deck with your portfolio manager for suggestions</li>
+      </ul>
+    </div>
+    <div class="dont">
+      <h3>✕ Don't</h3>
+      <ul>
+        <li>Fill slides with text or stuff them with too much information</li>
+        <li>Go deep into product or financial detail</li>
+        <li>Belittle competitors or make false claims about them</li>
+        <li>Link to a YouTube demo inside the deck, because nobody will click it</li>
+        <li>Mention a seed round or an ask above the grant size</li>
+        <li>Include 5-year projections</li>
+        <li>List lots of team members. Keep it to core full-time people and an advisor or two.</li>
+        <li>Share the video as a Google Drive link</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">A portfolio manager's feedback is a suggestion, not a verdict. The panel decides, so don't treat "looks great" from your PM as a guarantee.</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="faq">
+  <h2>FAQ from the session</h2>
+  <p class="sub">Founders' questions and the answers given.</p>
+  <details><summary>Is the pitch live or recorded?</summary><p>Recorded. Record yourself presenting the deck and upload the video through the form. There's no live slot.</p></details>
+  <details><summary>Are the form, deck and video due separately?</summary><p>No. It is one form with one deadline (15 Dec, 5 PM) and both the YouTube link and the deck go into it.</p></details>
+  <details><summary>Do I need to upload on my company's YouTube channel?</summary><p>No. Any account works. They only need a working link they can open at any time.</p></details>
+  <details><summary>Can I make a separate deck for the video?</summary><p>No. Use one deck for both. Evaluators may look at the deck on its own, so it must stand alone. Tweak your usual deck for the NSRCEL audience.</p></details>
+  <details><summary>Should the deck cover our whole journey or the programme period?</summary><p>Both, but with special focus on the <b>3 months in the incubation programme</b>: where you were when you joined, where you are now, and the next 6 months.</p></details>
+  <details><summary>How long can the video be?</summary><p>No more than 5 minutes. The email says longer videos get <b>negative marking</b>.</p></details>
+  <details><summary>Where do I ask questions?</summary><p>Post them in the <b>Q&amp;A channel on Slack</b>, as the email asks.</p></details>
+  <details><summary>Can I pitch in my own language?</summary><p>The answer suggested a mix is acceptable. The safest choice is to pitch mainly in English, which every evaluator can follow, and check with the programme team if you need another language.</p></details>
+  <details><summary>My company isn't incorporated yet. Can I still apply?</summary><p>Yes, if incorporation is in process and you can show the filing acknowledgement. The grant is only disbursed once you're registered as a Pvt Ltd, LLP or OPC.</p></details>
+  <details><summary>If I win now, can I also win at the endpoint round?</summary><p>Yes. There are two pitching rounds. You could get ₹7L now and up to ₹10L later, ₹17L in total. Everyone is eligible again at the endpoint round.</p></details>
+  <details><summary>Will my portfolio manager review my deck?</summary><p>You can share it and they can give suggestions, but they won't predict the outcome. The panel decides.</p></details>
+  <details><summary>When will results be announced?</summary><p>The timeline will be shared by the programme team. It wasn't confirmed in the session.</p></details>
+</section>
+
+<!-- PLAN -->
+<section id="plan">
+  <h2>A 7-day plan to the deadline</h2>
+  <p class="sub">A suggested pace. Adjust it to your week.</p>
+  <div class="timeline">
+    <div class="tl"><b>Day 1–2 · Story &amp; skeleton</b>Fill in the draft boxes in the blueprint above. Gather your numbers: metrics, 3-month progress, unit economics and use of funds.</div>
+    <div class="tl"><b>Day 3 · Build the deck</b>Keep it to 12–13 slides with visuals over text. Add product screenshots and a user journey.</div>
+    <div class="tl"><b>Day 4 · Review</b>Share with your portfolio manager and one founder buddy. Check that the deck makes sense without narration.</div>
+    <div class="tl"><b>Day 5 · Record</b>Rehearse to <b>4:30–4:50</b>, safely under the 5-minute cap, then screen-record in Zoom or PowerPoint. Do a couple of takes.</div>
+    <div class="tl"><b>Day 6 · Upload &amp; draft the form</b>(see <a href="#youtube">YouTube guide</a>) Upload to YouTube as <b>Unlisted</b> with the correct title, then test the link in a private window. Make sure the video runs no longer than 5:00. Draft the form answers.</div>
+    <div class="tl"><b>Day 7 · Submit early</b>Submit well before <b>15 Dec, 5 PM</b>. Don't wait for the last hour.</div>
+  </div>
+</section>
+
+<footer>
+  Compiled from the NSRCEL WSP 6 grant briefing (deck guidance by Ankita, submission guidelines by Vaishnavi) and the official email "WSP6-Incubation (Track-1): Online Grant submission", 8 Dec 2026. Where the two differ, the email wins. Some details came from an imperfect audio recording. Where something is unclear (grant amounts, pitching language), check the official email or your playbook, or ask the programme team. Your checkboxes and drafts are saved only in your own browser.
+</footer>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<button class="fab ai-only" id="fab">💬 Ask the guide</button>
+<div class="chat" id="chat" role="dialog" aria-label="Grant assistant">
+  <div class="hd"><b>WSP Grant Assistant</b><button id="clearChat">Clear</button><button id="closeChat" aria-label="Close">✕</button></div>
+  <div class="msgs" id="msgs"></div>
+  <div class="chips" id="chips"></div>
+  <form class="inp" id="chatForm"><textarea id="q" rows="1" placeholder="Ask about the grant, or ask me to write or fix a slide…"></textarea><button class="btn" type="submit">Send</button></form>
+</div>
+<script type="application/json" id="kb">{"email": "08/12/2026, 17:08 Lyfshilp Academy Private Limited Mail - WSP6-Incubation (Track-1): Online Grant submission from 8th Dec to 15th Dec 2026\n\n\n\n Shreya Sinha \u003cshreya.sinha@lyfshilpacademy.com>\n\n\n\n WSP6-Incubation (Track-1): Online Grant submission from 8th Dec to 15th Dec\n 2026\n NSRCEL \u003cnotification@accubate.app> Tue, Dec 8, 2026 at 4:27 PM\n To: shreya.sinha@lyfshilpacademy.com\n\n\n Dear Shreya Sinha,\n\n As part of the online submission process, we have enabled the Funding tab on the\n Accubate Platform. Kindly follow the steps below to submit your grant application as part of\n Incubation of Women Startup Program between 8th December 2026 and 15th December\n 2026.\n\n\n We have enabled the funding form, you can go through the form which is made visible in the\n Accubate>Funding.\n\n\n Online Pitch Submissions and mandatory Forms, Pitch Video, and Documents.\n Timeline: 8th December 2026 and 15th December 2026\n All founders must submit their online pitch videos along with the required forms and\n documents. These include:\n 1. Monthly Checkpoint Forms\n 2. Monthly EDI/VDI Forms\n 3. Quarterly Focus Area & Theme Forms\n 4. Mandatory Legal Documents: Submission of Incubation Agreement along with important\n legal documents\n 5. Workbook and Milestones: Ensure all details are updated and accurate\n 6. Pitch Video: A critical component focusing on your progress, challenges, and future\n plans\n\n First Round Submission Guidelines (Online Submission)\n To ensure your successful participation in the first round, please carefully review the following\n guidelines:\n\n\n Pitch Video Requirements:\n Time Limit: The video should not exceed 5 minutes. Videos longer than this will receive\n negative marking.\n Content: Your pitch should cover:\n \u2022 Incubation Journey Progress and Achievements: Highlight key milestones, traction, and\n growth achieved during the program\n \u2022 Product-Market Fit: Explain the problem you are solving, your target audience, and how\n your solution addresses their needs\n \u2022 Customer Challenges and Feedback: Share insights into customer pain points and how your\n offering has created impact\n \u2022 Growth Potential and Scalability: Discuss your future plans, revenue targets, and how the\n grant will support your goals\n \u2022 Team Strengths and Credibility: Showcase the expertise of your team and any recognitions\n or awards received\n\n\n\n 1/2\n\f08/12/2026, 17:08 Lyfshilp Academy Private Limited Mail - WSP6-Incubation (Track-1): Online Grant submission from 8th Dec to 15th Dec 2026\n \u2022 Future Projections and Traction: Include relevant numbers that demonstrate your venture\u2019s\n progress, such as revenue, customer acquisition, and other key metrics\n\n Submission Format:\n \u2022 Upload the video to \"YouTube\" as an unlisted link.\n \u2022 Please only submit the video in the link format. Ensure access is provided to view the video.\n Kindly provide view access.\n \u2022 Naming Convention: Full Name_Venture Name_Pitch for WSP6 Grant\n\n Mandatory Requirements for Submission:\n \u2022 Mandatory Forms: Complete the forms available on the Accubate platform (View profile >\n Updates > EDI/VDI Form, Checkpoint Form, Focus Area & Theme Form)\n \u2022 Updated Milestones and Workbook: Ensure all data is accurate and up to date\n \u2022 Incubation Agreement and Legal Documentation: Confirm there are no pending documents\n or corrections\n \u2022 Submission Limit: Only one submission per venture is allowed. Resubmission not allowed\n\n\n How to Submit:\n 1. Login to your Accubate account\n 2. Navigate to your company profile and select the Funding tab\n 3. Choose \u201cYes\u201d for funding in the WSP6 Incubation (Track-1): Grant Application Form and\n complete the submission form\n\n\n Deadline: Submit all required details by 15th December 2026, 5:00 PM. No extensions\n will be provided\n\n\n For any queries/concern, Please drop your questions to Q&A tab in the slack.\n\n Regards,\n Women Startup Program Team\n NSRCEL, IIM Bangalore\n\n\n You are receiving this email because you are part of NSRCEL platform.\n If you no longer wish to receive emails, you can unsubscribe here.\n\n\n\n\n 2/2\n\f", "transcript": "# NSRCEL Women Startup Program (WSP 6): grant pitch briefing, transcript\n\nMachine transcript (Whisper small) of three recordings, lightly cleaned: obvious mis-hearings fixed (NSRCEL, WSP, lakh, capex, DoorDash), filler removed. Lines marked [garbled audio] were unclear in the recording. Speakers: **Ankita** (programme/portfolio team, deck guidance) and **Vaishnavi** (submission guidelines), plus founder questions.\n\n## Part 1: Pitch deck guidance (Ankita) and Q&A  \u00b7  Nsrcel.m4a, 22 min\n\n[00:00] the video is seen along with running through a deck by sharing the screen is the best way to do it. Do not make it over complicated, do not make it fancy because honestly it is about the  \n[00:14] The solution that you are recommending for a particular problem, which we will be considered and the way that you have been able to progress and things like that will be evaluated more rather than on the, at least I do not look at how fancy is it, but yes, there has to be certain theme.  \n[00:33] or the way you are designing the deck with respect to aesthetics is  \n[00:41] little bit important but not the only factor right so  \n[00:45] the only things.  \n[00:47] things that you need in your pitch is...  \n[00:50] obviously on  \n[00:52] You can start with the story. You want to...  \n[00:56] Basically your pitch deck is where you want to give enough information to grab the interest but not too much also to overrun, right? I have seen that in during our portfolio calls that some of you have written so many things because you want to give as much information as possible but honestly it doesn't help at all, you have just five minutes.  \n[01:17] Give them enough information to get them excited about now. This is about your pitching to the NSRCEL team. I would say which comprises of the program team, the evaluation team, which may comprise of mentors, industry experts, you know, external NSRCEL team as well, who will be evaluating those right, which is why.  \n[01:42] You know, it has to be...  \n[01:44] How would I say it should stand on its own without even presenting some of the times it's also about  \n[01:50] how you are running through the deck at the same time. You're supporting some facts about what is given in the deck through your.  \n[01:59] voice  \n[02:00] is what we are looking at.  \n[02:02] 10 to 13 slides, not beyond that, including the welcome or thank you slides. If you have gone through a Y Combinator or a Techstars slides, you will understand that it is always so simple. There is not enough--  \n[02:18] I know too many slides but there's enough information to keep the attention going right.  \n[02:25] Like we all know, avoid wordy slides or avoid any text-based slides.  \n[02:31] too many product details or too many financial details is very very  \n[02:37] not encouraged because there is only a little bit of time. We will be able to, we are doing the due diligence from our end also as a program portfolio manager on the financials, but make sure that you are not giving too much of information.  \n[02:52] of  \n[02:53] Also, I feel that common mistakes that we do is we try to know.  \n[02:58] not keep the competition. We try to  \n[03:00] be little competitors so let's not do that you need to position how  \n[03:06] Great you are with respect to the competitors, maybe in terms of pricing.  \n[03:11] at the same time some of the because let's also be honest it's also a competitive field but everybody is there in this space because one of them is doing great in the other but  \n[03:21] a number.  \n[03:22] or like I would say do not have false assumption about the competitor which you are putting that and have it in a form of a checkbox like these are the features that I have or these are the features that competitors don't have yet.  \n[03:36] is what I am looking at.  \n[03:38] Like I said, it has to have a company intro.  \n[03:42] it means to have a problem.  \n[03:45] What are the current solutions for it and what is your solution is what will keep you with position your idea differently. Market opportunity, which is very important, which is defined market size and your customer base.  \n[04:00] and the fifth slide could be about the product. What is the product and the service all about?  \n[04:05] Business model is very important because you want to know how you are building revenue. If you do not  \n[04:11] have a revenue yet or if you have not thought about a business model, it is very important to determine the monetization.  \n[04:19] beyond going abroad.  \n[04:21] What is your go-to-market approach and strategy? Which means that if you're building something, it's important how to  \n[04:29] How do you obtain that and how do you grow your business?  \n[04:34] for sure.  \n[04:37] unique value proposition or the USP USP is outdated as of now, but what is the unique value proposition that your product or service carry? It could be in the form of pricing, it could be in the form of.  \n[04:50] something different that you are doing with respect to the cultural or indigenous product. It could also be a niche industry. Now problem and solution doesn't mean that it has to be a problem when you are solving it. It could be a lifestyle product but there is a need for it in the industry. It could be a niche product where nobody has  \n[05:11] on the edge and you're still able to build on it.  \n[05:15] You are my best slide as the team and stakeholders, which means that you how great your team is, how complimentary your team is with the product, with the business side of it and the product side of it. If you have a set of advisors, if you have an advisor, sorry, then please do mention them, but do not have too much information. As much as possible, have full-time employees. If you're a solo founder, that is also okay, but if  \n[05:41] There is a team who is supporting you in your solo journey. Have those information but do not put too many team details. It's also very important.  \n[05:52] to have the traction which is your key numbers. Now some of you are at the pre-revenue stage so you do not have a traction yet but you can have  \n[06:03] have those but do not mention many metrics but also mention where you are able to sign a particular deal. You do not have to reveal the confidential information but maybe you have got a letter of intent or something which you are able to do.  \n[06:17] you know put as a kind of a momentum. Financials is very important. I think like I said have very as possible, less as possible you can.  \n[06:30] For us, for the program specific, you need to also have a slide on your roadmap where you before you  \n[06:38] joined the incubation. Where are you currently? What is your way forward? At least six months. We are not looking at one year trajectory, but six months. And if anything that you have.  \n[06:49] being able to achieve while being in the program, which is not directly related to your business, but maybe you have been able to build your confidence, your leadership skills, you have been retained. So do include that because that information will really help us to.  \n[07:05] to like I said, the factor which will help us to evaluate between two ideas which are on similar space and they are going like neck to neck, right? So the Cosway and the Wain Community Tribune Program.  \n[07:17] Next is, for example, if you are funding for a particular  \n[07:23] ask that you have to mention what how that funding will help you now please baby be very careful because what you mentioned in that and if you're selected for funding will be kind of aligned to how you are able to utilize that funding right so you should  \n[07:40] know where exactly you were.  \n[07:42] able to invest those funding and it has to be a balance between product and service.  \n[07:47] Ankita, I have a question. Yes. So, see you mentioned that we need to put in our ask, right? Now, so typically the grant sizes are, if I am not mistaken, they are between a 5 and a 10 lakh, right?  \n[08:02] Now when we put in an ask, the ask is typically much larger because we are looking at a seed round, right? So what is the best thing to do in this case? Should we be putting in 5 and 10? Don't mention the seed round because the evaluators get confused. They will be like...  \n[08:22] because they will also be given a particular instructions, right? That, you know, this is for a five or three lakh, I think is what was mentioned in your playbook for the midpoint evaluation. So maybe five is the maximum that you can mention. And then next round we can discuss later.  \n[08:46] Okay, um...  \n[08:48] I think storytelling is also important, sometimes it helps.  \n[08:54] to build a story around your product or service because it keeps the audience engaged.  \n[09:03] than any kind of product visuals.  \n[09:08] which is better than too many texts is what I prefer. Demo of your product, not demo of your product doesn't mean that you're giving a...  \n[09:16] a YouTube link and then somebody has to click on it. They don't have time to do that. So a screenshot of your or I would say like certain bite size of images of your product or a demo.  \n[09:29] of your product would really help. What I have also mentioned in my portfolio calls is the user journey will really help.  \n[09:36] as to see from a non-technical point of view, also the ones who are into this.  \n[09:41] technical side of it, please make sure it is very jargon-less because it may land up to somebody who may be able to understand, but there are too many, it becomes very monotonous, right? So let's not do that. Like I said, the business revenue model, the primary customer, what is the pricing model, what's the lifetime value, have some basic math on,  \n[10:04] revenues and conversion rates. We spoke about go to market strategy, different channels. So maybe right now you have a particular product, you are selling it through different channels like  \n[10:16] like a mint or an IK or things like that and maybe offline. So how do you get those revenue and how will you be able to achieve the target growth rates if you have not launched in the market yet?  \n[10:29] No.  \n[10:31] I spoke about team slide, I spoke about financials. Financials, I think for us, don't include five years of financial projections. Three years should be.  \n[10:41] Good as of now I'm talking about the financial projections not the road map slide. The road map slide is a six months thing should be fine but the financial projections also need to have a unity on mix correct which means that what are the assumptions that you're making.  \n[10:56] with respect to your customer conversion or  \n[11:02] you know conversion of the leads or market penetration, things like that, any kind of  \n[11:09] highlights that you want to mention in your financial projections, maybe these many users or these many customers and this is the revenue as of now. A bit then all you can put but it's okay also if you can ignore because some of you are not very familiar with the talk.  \n[11:28] Yeah, I think I would give certain  \n[11:31] My best examples are available on the Y Combinator pitch decks.  \n[11:38] DoorDash is one of them. I really love their pitch. I also like the Airbnb pitch. It's so simple.  \n[11:44] but it has all the necessary things which is required for them to raise funds. So yeah.  \n[11:53] if I have missed anything which I have written down on my notes.  \n[12:00] the magic slide which is your unique value proposition slide.  \n[12:04] Yeah, anything which you want to mention if you're a technology company with respect to IP.  \n[12:10] of respect to the innovation will make a difference.  \n[12:15] It could be anything. It could be also you're in the cross sector and you're still building something very innovative out of it. Please do that. Please do mention that. That could be your differentiating slides.  \n[12:27] Here I am.  \n[12:32] that's all I had to cover. Anybody has any questions?  \n[12:47] All said, everybody is clear. We are good to do the submissions.  \n[13:02] or kepianka.  \n[13:05] Thank you, Ankita.  \n[13:07] So, Ankita  \n[13:10] When do we have to submit this? And it will be for how many minutes? Two minutes or five minutes which? We will let Vaishnavi walk you through on the guidelines so that Vaishnavi can take care of it. So 13 slides is a bit too less the amount of the points which I have mentioned which you covered just now. It looks like somewhere around 18 to 20. No, no, no. We will try.  \n[13:37] Nice and repeat again which are the 13 pointers that you need to have.  \n[13:43] What is the company and true?  \n[13:46] Second problem, third solution for this market opportunity, fifth is what your product is all about.  \n[13:53] Sixth is maybe the unique value proposition and competition slide. You can keep it together. Then the business model, then you can have the go to markets strategy slide. Then the team and stakeholders, the traction, you can also include with the financials. You need to have a very WSP specific slide with respect to the roadmap and why do you want the grant.  \n[14:19] So yeah, I think 12-13 makes sense. If you still have enough, if you have clubs on all these slides, you can also have your magic slide, which means that any IP or any technology innovation that you're doing, also maybe the demo part you can include in the magic slide itself.  \n[14:36] Right, so you can play around don't go by my  \n[14:41] I know how.  \n[14:43] With a nutshell, we have to complete all these things, not necessarily that it has to go on a separate slide. We can club-find that. Yeah, but ideally in the industry, it is between 10 to 12 only.  \n[14:57] your milestones and your roadmap, you can actually club it with your, what is the current status? Maybe you were prototyping earlier, now you have revenue or you have launched it. And you can mention about the milestones, you can talk about your roadmap and you can also club the funds, like how do you intend to use the funds? It is more from an accomplishment slide, I can say that.  \n[15:30] Hi, I am Kutah. So thanks for the information I think we took care of mostly everything. So what I'm wondering is that when we are mentioning our, so the costs that we are talking about or the financials that we're talking about, you said just an overview of most things.  \n[15:49] We obviously don't go into too many details but anything specific.  \n[15:54] Yeah, financials, I would really like to see, we can have like a three year roadmap with the forecast of your revenue profits, what are the major influences. Also be as much, I mean, be very honest, but transparent as possible.  \n[16:10] because even if you are still having a burn rate which I figured out while talking to some of you, it's okay put that which is why you need money right? Also the customer acquisition cost, any lifetime value, any churn rates all these are very important businesses and you should  \n[16:28] Right. Okay. And when we're talking about the grant that we're looking at.  \n[16:34] We are to mention the amount that we are looking at, right? - Very clearly. - Yes, in this case, I think it is...  \n[16:42] 5 lakh. Because it was said in our first session I remember that it could go up to maybe even 7 but I was just looking at a picture of ballpark figure 5 and Vaishnavi will walk you through on water and water ways or both.  \n[16:59] and then the endpoint evaluation has moved.  \n[17:03] All right, just five, three, that should be fine. Thanks, thanks. It was very concise, so yeah, big thanks, but yeah, we'll win a few awards, okay.  \n[17:13] Chitthi.  \n[17:18] I'm just gonna do it like this.  \n[17:23] So actually can't hear you.  \n[17:27] No, can't hear you. You have unmuted but not able to hear you. If you are using any headphone or your phone.  \n[17:35] Airpods, if you can unplug them, no, can't hear you.  \n[17:39] Maybe you want to type it on the checkbox.  \n[17:43] Till then I will take the next version superior.  \n[17:48] Hi Ankita, sorry I'm travelling so my voice might not be that audible.  \n[17:54] So I actually have a couple of questions. One of them is, has a section 8 or non-profit ever wanna...  \n[18:05] And if yes, could I speak to is there a possibility? Could I know the name of that specific?  \n[18:14] uh  \n[18:15] Section 8.1. Yeah, I'll check on her records and I'll suggest you.  \n[18:21] Okay?  \n[18:22] Also do non-profits get scored in the same revenue and investor readiness terms as for profits? No, no, you will have to mention in a different way. For in your case, it will be beneficiaries, right? And no partnerships or funds that you have received is something that you will need to mention, but you still need to have a roadmap to make it sustainable. So how are you doing it? All of those information needs to be there.  \n[18:48] Right. And so there have been many discussions with the workshops that I've had. So if I'd be splits into a non-profit and for-profit after March 20, 27.  \n[19:02] The entity that has entered the IMD cycle  \n[19:07] would be the one up for the next cycle of grant, right?  \n[19:12] which is art, being.  \n[19:13] Yeah, but the course...  \n[19:16] So...  \n[19:17] Positioning remains the same, right?  \n[19:20] Great. Okay.  \n[19:22] Also, what's the...  \n[19:25] date and the format of the deck video. - Yeah, format you can use as based on whatever theme that you have with your product service that we do not have any.  \n[19:37] I mean we do not suggest you use a very strict format you should  \n[19:41] be able to do that and the other guidelines Vaishnavi will walk you through in some time after I'm done with the questions. So any questions related to the deck please raise your hand. Rest of the guidelines related information Vaishnavi will walk you through.  \n[19:55] I have actually more questions if I can. So does the active engagement and the milestone sheet that we filled out also play to the final decision?  \n[20:08] Yes, also the ones who have had at least one portfolio calls  \n[20:13] is whom we are taking it forward.  \n[20:17] So if you have not had any portfolio calls, you are not eligible for the grant.  \n[20:22] straightforward. It is as it's activities also determines on the way we are discussing with your portfolio managers. Activities doesn't mean that how active you are doesn't mean that you are there in the.  \n[20:33] Sessions, asking questions. It is also on how you are somehow able to.  \n[20:38] be there within the program, reaching out to portfolio manager, discussing with them, talking to mentors, getting the necessary support.  \n[20:47] from us, we are able to help you. So those things define how active you are. So milestones, all of that, Vaishnavi will let you know. In fact, I think Vaishnavi should...  \n[20:57] through the session right now, maybe we can take the other questions later, then you'll have a better clarity I guess.  \n[21:04] Thanks a lot, Sharkey.  \n[21:06] maybe you can just walk through everybody. - Just last question, Ankita before the Vaishnavi takes over, will...  \n[21:13] Speaking about the portfolio managers, you will be able to review the deck before we submit it. Will our portfolio managers be able to give that time?  \n[21:24] I mean, depends on the portfolio managers, but at this point, we will not be able to comment because what is happening in the past that, oh, you were saying that it's great, but I didn't get selected. So we can give you suggestions. You know, these are the things, but ultimately is the panel which decide, right? So maybe from.  \n[21:45] My point of view, it is great, but maybe an expert thinks something else. So we all have those discussions. You can share it with the portfolio managers.  \n[21:54] and then we can suggest  \n[21:57] some necessary feedback but ultimately it's an overall  \n[22:02] I mean, it's taken from how good your solution is, right? Positioning is one, deck is one, but...  \n[22:09] It's also on how your products are business is all about.  \n[22:17] Okay, let's go.  \n[22:20] Hi everyone. Thank you on GitHub for that.  \n\n## Part 2: Submission guidelines (Vaishnavi) and Q&A  \u00b7  Nsrcel_2.m4a, 9 min\n\n[00:00] like what does the six months to find your venture you can and then the students and the ability as  \n[00:10] The future projection like I said, like I'm tractionally as I'm Kina Wajshil, what are the next three years?  \n[00:16] what is the, in the language of the national language, so on, so forth.  \n[00:21] So, the submission for melt off.  \n[00:23] this pitch video will be youtube. Please don't share it through a google drive or lets say google drive link or upload it because the thing is in the back end it might be problematic for us because sometimes  \n[00:36] depending on your device settings we may or we may not be able to access it so upload it on you and share that link with us because that is the most that will be the most hassle free way we can look  \n[00:49] your video and then after once you upload then you can  \n[00:52] give the name and the naming convention of the video we would like  \n[00:57] your full name and then your venture name and then pitch for WSP 6.  \n[01:05] And also submit the pitch that used in the pitch video so below that you will also top-load in the form of the pitch deck that you have used so how the pitch video will be like for example when I'm like now I'm sharing my screen and then I'm talking similar to that you can use  \n[01:24] Zoom out again.  \n[01:27] R point presentation where you will kind of show, display your pitch deck and then you will be talking in this section. That will be the, because with the pitch deck you can better illustrate what your  \n[01:42] Then you will have a separate call tag update where you can see all of those and then kind of submit and then your milestones and so on and so forth. This is one of the transformation forms will look like you need invention,  [garbled audio] you  \n[02:16] And then you are applying for the WSP grant then you are about why do you need the grant for it? Some day of pitch video, what are the key metrics that you are tracking, what's your current established, you know, how what steps have you taken to build the brand or strengthen the Ritz.  \n[02:31] as in the last three months if you have this good darkness awarded to you then how will it impact and finally you upload the page type and then this is also mentioned in your playbook where the fund insurance will receive 7 lakh each and three ventures will be received  \n[02:52] So in total we will have 8 ventures and basically this current.  \n[02:59] and this I released this form today so today at 5 pm this will be released and the last date of filling this form will be on 15th December 5 pm so about a week of time  \n[03:14] system you can search by clicking the screen.  \n[03:21] May the Lord bless you.  \n[03:27] Thank you.  \n[03:29] So this form will be in the funding tab like if you are in your dashboard or you go in your profile you will see a funding column where this form will reflect  \n[03:44] That's when you grow and some need to come.  \n[03:48] I hope.  \n[03:49] If there are any questions, I can take it up.  \n[03:57] It's a fairly straightforward process. Okay, or shall we, you can not do it.  \n[04:04] Yes, actually, thank you. You mentioned 15th December 5 PM is what the form will be released. So today that is December 5 PM and we will use the form.  \n[04:17] and 15 December 5 p.m. is when the forms will be closed so that's the deadline before that I see I see got it got it okay and like you said that there is there is you know there are two kinds of grants one is seven and the other is five right so Ankita had said that because you know the ask then we can pick up to seven right from the fund utilization and stuff right we could keep it to that yeah to seven I thought it was five and three  \n[04:51] And I think one thing that I got was that, you know, like, see, most of our pitch documents usually, you know, speak about the milestones we've achieved in the over the past, whatever year or so, right? So you want a special focus on the first, the three months that we've been part of this incubation program, right? Yes.  \n[05:10] got it so I think that's something yeah yeah cool. Ankita you mentioned DoorDash and Airbnb's pitch decks to refer to right from Vaishnavi? DoorDash and I mean just refer to yeah yeah no it's always yeah it's always good to get some good references yeah thank you for that okay  \n[05:35] and Shruti.  \n[05:40] Hi Vaishnavi. I am not sure if this is a silly question. This is the form and the pitch deck are different or the deadline for the pitch deck is also the 15th of December. Everything, the deadline for the pitch deck, pitch video, the form is uniform. In the same form you will have the pitch video as well as the pitch deck.  \n[05:57] It's a wild, complete form. It's there, no other forms, just one form. Okay, okay, alright, thanks.  \n[06:04] and then the left side  \n[06:08] Hi, hi Vaishnavi. I hope currently we are a sole proprietorship and I am working on getting incorporated as a private limited. But what if the incorporation is not complete by December 15? Would I still be eligible?  \n[06:22] I took pitch and  \n[06:26] Yeah, if you are still in the process then it should be okay but then if you are selected for the grant then the grant will not be disposed as long as you do not have the registration right? So we need to have the registration.  \n[06:43] for us to disperse the grant. Okay and then so they will wait until... But again please be mindful that it's a year financial year in March so we don't want to keep it until then. Yeah I mean I've already started talking to the CA and everything but you know the time I'm not sure if by 15th it will all be done.  \n[07:06] Yeah, no, that's okay. You can still pitch for that. But sure that, you know, those details also, if you are also, if you are both are aligned with it.  \n[07:21] There are certain... I will tell them. So basically we need to be either an OPC company, LLP or a private limited company with EPIT, maybe, maybe not, but at least these three has to be there.  \n[07:37] and what if the it is in process and not complete by the time you might get some acknowledgement at least even if the process has started if you can profit the acknowledgement to the team then you can  \n[07:52] But just talking to CA doesn't mean you have started the process. I mean we are just collecting the documents and everything so at least make sure that we have the submission done by them. So that we have some proof that the process is going well.  \n[08:06] And my second position is, there's going to be two pitching opportunities, right? One now and one at the end of the... Yeah, that's my aim for both, right? So, I can get maximum grant if you are selected for both.  \n[08:19] Okay, so is it like after 17? Actually. Okay. You can get up to 17 lakh if you are after the select. So if you get 7 now and then 10. So you can get 17 if you see.  \n[08:34] Okay, so then eight ventures will get it now and eight ventures will again get it at the end of the day. Okay. So it goes to square one again. It doesn't need to be part of eight ventures only you will be eligible for the next one. Somebody might have you know it's not a good day for them, unlucky day for them or something happened with the evaluation process.  \n\n## Part 3: Judging criteria, fund-use rules and final Q&A  \u00b7  Nsrcel_3.m4a, 5 min\n\n[00:00] So these are the parameters that you will be judged on.  \n[00:04] So that's where you will be covered. And then we'll see whether what's the founder market fit, if there's a problem you are solving, what's the feasibility of it from the founder, the tech or various other aspects of it. Based on those parameters, only the judgment will happen.  \n[00:26] Can we pitch in our own comfortable language with English subtitle? Is there any possibility?  \n[00:33] Yeah, I have a mix.  \n[00:35] both and listen if you can.  \n[00:39] And just last question.  \n[00:53] But also what kind of expansion whether it is offline store or offline studio  \n[01:01] I am not very sure if infry is supported. Just don't keep it as of now.  \n[01:07] support is we are trying to reduce as much as I mean allocation of the entire grant amount through capex is not.  \n[01:16] advisable. It has been asked to avoid as much as possible unless some specific permission is required.  \n[01:25] No travel, no conference related expenses also.  \n[01:30] And the grant amount will be given in breakups.  \n[01:35] It will get you to know that you will get it within.  \n[01:39] a mantra to which  \n[01:41] It's not other incubators.  \n[01:46] Thank you.  \n[01:48] What's in purvi?  \n[01:53] Hello.  \n[01:54] Am I already there?  \n[01:57] Hi everyone, actually my doubt is where we have to upload the picture video like there is one line in the document that we have uploaded on YouTube.  \n[02:06] You're still to blame, kids.  \n[02:09] So I have to upload on the YouTube of my adventures page.  \n[02:15] Yes, not your venture space, you can just leave a separate account and you will just upload it.  \n[02:20] It doesn't have to be uploaded on your app because we just need the link.  \n[02:25] It's not very important or relevant for us that you upload on this or that. This just we need a working link of the YouTube, which we can access at any time because this will be, you know, because, yeah, I mean, we have to separate if we you upload it in other format, it won't always be accessible. There is option to upload a page video on a QBIT also.  \n[02:49] So--  \n[02:51] not in inforacubate we always have that is the one that is on your nose and neck  \n[03:05] Good for  \n[03:10] Hi, we back you  \n[03:14] and now is it better?  \n[03:15] Yay.  \n[03:17] So we have a pitch deck and there is a video. So do we have to  \n[03:21] in the video we have to explain the picture  \n[03:25] which is running along the video and that's the video you want.  \n[03:30] So, yes, I had just explained it. So, Purva, when you are pitching to a client, right, or a customer, you use a particular deck and you are on a video and that's how the pitching happens, right? So, same way, you are using only one deck, you are not doing separate decks, so it has to be the single deck. So, what happens is sometimes the evaluators also check the pitch deck.  \n[03:55] and all the  \n[03:57] the video, whichever convenient is why we have mentioned that pitch tech is essential, but if you want to keep some support, supporting slice one or two that is okay.  \n[04:06] But you are forever in your journey, your entrepreneurial journey, it has, it is usually one deck, right? But a little bit of tweaking will be there based on investor or a program team or whatever program or investor deck or a customer deck. Here it is mainly towards the NSRCEL, so use that deck only.  \n[04:27] That is, thank you.  \n[04:32] and then we'll show you what's in the tree.  \n[04:34] Hi everyone, thank you so much Ankita and Vaishnavi. I just had a quick question. When is the pitch happening exactly? Is the video itself the pitch or are we supposed to come in live and give a pitch?  \n[04:46] The one who knows the bitch.  \n[04:48] and when is it scheduled?  \n[04:51] Is it like a one-on-one that people will amaze you? Just have to record yourself and as I said before upload it in the form.  \n[04:59] Okay and the evaluation results will be out by  \n[05:02] will share the timeline shocky.  \n[05:09] means pandemic.  \n"}</script>
+
+
+<script>
+const SLIDES = [
+ {t:"Title / Company intro", d:"Who you are, in one line", inc:["Venture name, logo, one-line description","Your name and role","A visual that sets the theme"], tip:["Your one-liner should be clear to a non-expert in 5 seconds"], ph:"Our one-liner…"},
+ {t:"Problem", d:"The pain, ideally told as a story", inc:["Who has the problem and how often it hurts","Real customer feedback or quotes (the email asks for these)","A real customer story or a striking data point","It can be a need (lifestyle or niche product), not only a pain"], tip:["Open with a story, because it keeps evaluators engaged","Avoid paragraphs. One stat or one image is enough."], ph:"Who suffers, and how…"},
+ {t:"Current solutions → Your solution", d:"Why existing options fall short", inc:["How people solve it today","Your solution in a sentence or two","Why yours is different"], tip:["This slide positions you, so make the contrast sharp"], ph:"Today people… We instead…"},
+ {t:"Market opportunity", d:"Market size and customer base", inc:["Defined market size (TAM / SAM / SOM, or a bottom-up estimate)","Your primary customer segment"], tip:["Bottom-up maths (customers × price) is more credible than big top-down numbers"], ph:"Market size and target customer…"},
+ {t:"Product / service", d:"What it is, shown visually", inc:["Screenshots or bite-sized product images","User journey from a non-technical point of view","Demo stills only, no YouTube links"], tip:["Use no jargon. The evaluator may not be technical."], ph:"Key screens and user journey…"},
+ {t:"Unique value proposition & competition", d:"Your 'magic slide'", inc:["What's uniquely yours: pricing, cultural or indigenous angle, niche, tech or IP","Competitor feature checkbox table"], tip:["Never belittle competitors or make false claims about them","Show IP or innovation here if you have it"], ph:"Our UVP… Competitors table…"},
+ {t:"Business model", d:"How you make money", inc:["Primary customer and pricing model","Lifetime value, basic revenue maths and conversion rates","If you have no revenue yet, a clear monetisation plan"], tip:["They want to see that you've thought about monetisation"], ph:"Pricing, LTV, revenue maths…"},
+ {t:"Go-to-market", d:"How you acquire and grow", inc:["Channels: online, marketplaces, offline, partnerships","How you'll reach target growth, even pre-launch"], tip:["Name specific channels, not 'social media marketing'"], ph:"Channels and growth plan…"},
+ {t:"Team & stakeholders", d:"Why this team wins", inc:["Core full-time team and why you're complementary (business and product)","Any recognitions or awards (the email asks for these)","One or two advisors if relevant","Solo founder? That's fine. Show who supports you."], tip:["Keep it short. Founder–market fit is a judging criterion."], ph:"Team and why we fit…"},
+ {t:"Traction & financials", d:"Key numbers and a 3-year view", inc:["Key metrics and momentum: deals, LOIs, pilots","3-year revenue and profit forecast with assumptions","Burn rate, CAC, LTV, churn"], tip:["Be honest. Pre-revenue is fine if you show momentum.","Keep it light, since they do their own diligence"], ph:"Key metrics and 3-yr numbers…"},
+ {t:"WSP slide: roadmap, milestones & the grant", d:"The programme-specific slide, and the most important one", inc:["Where you were when you joined → where you are now (3 months)","Roadmap for the next 6 months (not 1 year)","Non-business wins: confidence, leadership, mentors","The ask (≤ ₹7L) and exact use of funds"], tip:["This slide often breaks ties between similar ventures","You'll be held to the use-of-funds split","No capex-heavy, travel or conference spending"], ph:"Joined at… Now… Next 6 months… Ask ₹__L for…"},
+ {t:"Thank you / contact", d:"Close cleanly", inc:["One-line recap and your contact details"], tip:["End on your ask and the impact it will unlock"], ph:"Closing line…"}
+];
+const store = {
+  get(k){try{return localStorage.getItem('wspguide:'+k)}catch(e){return null}},
+  set(k,v){try{localStorage.setItem('wspguide:'+k,v)}catch(e){}}
+};
+const box = document.getElementById('slides');
+SLIDES.forEach((s,i)=>{
+  const el=document.createElement('details'); el.className='slide';
+  el.innerHTML=`<summary><div class="num">${i+1}</div><div><div class="t">${s.t}</div><div class="d">${s.d}</div></div><div class="chev">›</div></summary>
+  <div class="body"><div class="cols"><div><h4>Include</h4><ul>${s.inc.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  <div><h4>Tips</h4><ul>${s.tip.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+  <textarea data-slide="${i}" placeholder="Draft: ${s.ph}"></textarea><div class="mini ai-only"><button data-imp="${i}">✨ Improve this slide</button><button data-ask="${i}">💬 Ask about this slide</button></div></div>`;
+  box.appendChild(el);
+});
+document.querySelectorAll('textarea[data-slide]').forEach(t=>{
+  t.value=store.get('s'+t.dataset.slide)||'';
+  t.addEventListener('input',()=>store.set('s'+t.dataset.slide,t.value));
+});
+function toggleAll(o){document.querySelectorAll('.slide').forEach(d=>d.open=o)}
+function outlineText(){
+  return 'MY NSRCEL WSP PITCH DECK OUTLINE\n\n'+SLIDES.map((s,i)=>{
+    const v=(store.get('s'+i)||document.querySelector(`textarea[data-slide="${i}"]`).value||'').trim();
+    return `${i+1}. ${s.t}\n${v||'(not drafted yet)'}\n`;}).join('\n');
+}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+function copyText(s){
+  if(navigator.clipboard){navigator.clipboard.writeText(s).then(()=>toast('Copied'),()=>fallback(s))}else fallback(s);
+}
+function fallback(s){const a=document.createElement('textarea');a.value=s;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Copied')}catch(e){toast('Copy failed')}a.remove()}
+function exportOutline(){copyText(outlineText())}
+async function downloadOutline(){
+  const txt=outlineText();
+  try{const d=window.claude&&claude.use?await claude.use('downloads'):null;
+    if(d){await d.save({filename:'WSP pitch outline.txt',data:new Blob([txt],{type:'text/plain'})});return}}catch(e){if(e&&e.code){toast('Download cancelled');return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='WSP pitch outline.txt';a.click();
+}
+// checklist
+document.querySelectorAll('[data-list] .check input').forEach((c,i)=>{
+  c.checked=store.get('c'+i)==='1';
+  const upd=()=>{c.closest('.check').classList.toggle('done',c.checked);store.set('c'+i,c.checked?'1':'0');bar()};
+  c.addEventListener('change',upd);c.closest('.check').classList.toggle('done',c.checked);
+});
+function bar(){const all=document.querySelectorAll('[data-list="elig"] .check input');const n=[...all].filter(x=>x.checked).length;document.getElementById('eligBar').style.width=(n/all.length*100)+'%'}
+bar();
+// naming
+function copyNaming(){const g=document.getElementById('nameGen');g.style.display=g.style.display==='none'?'block':'none'}
+['nmName','nmVenture'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{
+  const n=document.getElementById('nmName').value.trim()||'Full Name', v=document.getElementById('nmVenture').value.trim()||'Venture Name';
+  document.getElementById('nmOut').textContent=`${n}_${v}_Pitch for WSP6 Grant`;
+}));
+// youtube tabs
+document.querySelectorAll('[data-yt]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-yt]').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('[data-ytp]').forEach(p=>p.hidden=p.dataset.ytp!==b.dataset.yt);
+}));
+// funds
+const HEADS=['Product / tech development','Marketing & customer acquisition','Pilots / market validation','Team (salaries, contractors)','Compliance & operations','Other'];
+const tb=document.querySelector('#fundTable tbody');
+HEADS.forEach((h,i)=>{const r=document.createElement('tr');r.innerHTML=`<td>${h}</td><td><input type="number" min="0" step="0.25" data-f="${i}" value="${store.get('f'+i)||''}" style="width:110px;padding:6px;border:1px solid var(--line);border-radius:6px;font:inherit"></td><td data-p="${i}"></td>`;tb.appendChild(r)});
+function calc(){
+  const ask=parseFloat(document.getElementById('ask').value)||0;let tot=0;
+  document.querySelectorAll('[data-f]').forEach(x=>{const v=parseFloat(x.value)||0;tot+=v;store.set('f'+x.dataset.f,x.value)});
+  document.querySelectorAll('[data-f]').forEach(x=>{const v=parseFloat(x.value)||0;document.querySelector(`[data-p="${x.dataset.f}"]`).textContent=tot?Math.round(v/tot*100)+'%':''});
+  document.getElementById('fundTotal').textContent=tot.toFixed(2).replace(/\.00$/,'');
+  const m=document.getElementById('fundMsg');
+  if(ask>7){m.style.color='var(--warn)';m.textContent='Your ask is above ₹7 lakh, the maximum discussed for this round.'}
+  else if(tot>ask+1e-9){m.style.color='var(--warn)';m.textContent=`Over your ask by ₹${(tot-ask).toFixed(2)} lakh.`}
+  else if(tot&&Math.abs(tot-ask)<1e-9){m.style.color='var(--ok)';m.textContent='Balanced: your split matches your ask.'}
+  else {m.style.color='var(--muted)';m.textContent=tot?`₹${(ask-tot).toFixed(2)} lakh still unallocated.`:'Enter amounts per head.'}
+}
+document.querySelectorAll('[data-f]').forEach(x=>x.addEventListener('input',calc));
+document.getElementById('ask').addEventListener('input',calc);calc();
+// countdown
+(function(){const end=new Date('2026-12-15T17:00:00+05:30');const el=document.getElementById('countdown');
+ function t(){const d=end-new Date();if(d<=0){el.textContent='Submissions closed (15 Dec, 5 PM IST)';return}
+  const days=Math.floor(d/864e5),hrs=Math.floor(d%864e5/36e5);el.textContent=`⏳ ${days} days ${hrs} hrs left · Deadline 15 Dec, 5:00 PM IST`}
+ t();setInterval(t,60000)})();
+</script>
+
+<script>
+{
+const KB=JSON.parse(document.getElementById('kb').textContent);
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function md(t){
+  const lines=esc(t).split('\n');let out='',inl=false;
+  for(let l of lines){
+    l=l.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>');
+    const m=l.match(/^\s*(?:[-•*]|\d+[.)])\s+(.*)/);
+    if(m){if(!inl){out+='<ul>';inl=true}out+='<li>'+m[1]+'</li>'}
+    else{if(inl){out+='</ul>';inl=false}if(l.trim())out+='<p>'+l.replace(/^#+\s*/,'')+'</p>'}
+  }
+  return out+(inl?'</ul>':'');
+}
+function guideText(){
+  const c=document.querySelector('main').cloneNode(true);
+  c.querySelectorAll('textarea,script,.toolbar,.builder,.mini,#nameGen').forEach(x=>x.remove());
+  return c.innerText.replace(/\n{3,}/g,'\n\n');
+}
+function drafts(){return SLIDES.map((sl,i)=>`Slide ${i+1} – ${sl.t}:\n${(document.querySelector(`textarea[data-slide="${i}"]`).value||'').trim()||'(empty)'}`).join('\n\n')}
+function setSlide(i,text){const t=document.querySelector(`textarea[data-slide="${i}"]`);if(!t)return false;t.value=text;store.set('s'+i,text);t.closest('details').open=true;return true}
+const RULES=`You are the WSP Grant Assistant on a guide made by Lyfshilp Academy and Agility AI for founders in NSRCEL (IIM Bangalore) Women Startup Program, cohort 6 (WSP6), applying for the midpoint (Track-1) grant.
+This guide is an unofficial aid compiled by fellow founder Shreya Sinha (Co-Founder, Lyfshilp Academy & Agility AI), not an official NSRCEL document; for anything uncertain, point people to the NSRCEL team. Answer ONLY from the KNOWLEDGE below (guide page, official email, session transcript). If the answer isn't there, say so plainly and suggest asking in the Slack Q&A channel. Where the email and the session differ, the email wins. The transcript is machine-made and imperfect; prefer the guide and email.
+Be concise and practical: short answers, bullets when listing, plain English. Mention the deadline only when relevant.
+You also help build the pitch deck. The deck has 12 slides (1-indexed): ${SLIDES.map((s,i)=>(i+1)+'. '+s.t).join('; ')}. When the user asks you to write, draft, rewrite or improve slides, call write_slide for each slide with the slide content (a slide title line, then 3–5 short bullets, plus a one-line "Say:" voiceover cue), then briefly tell them what you wrote. Use only facts the user gave you or their existing drafts; never invent numbers, customers, awards or team members. Put a clear [add: …] placeholder where a fact is missing. Keep the grant ask at or below ₹7 lakh, never mention a seed round, and avoid travel, conference or capex-heavy spending.`;
+function knowledge(){return `KNOWLEDGE\n=== GUIDE PAGE ===\n${guideText()}\n\n=== OFFICIAL EMAIL (8 Dec 2026) ===\n${KB.email}\n\n=== SESSION TRANSCRIPT ===\n${KB.transcript}\n\n=== USER'S CURRENT SLIDE DRAFTS ===\n${drafts()}`}
+let sample=null,hist=[],busy=false;
+const tools=[
+ {name:'write_slide',description:'Write content into one slide draft box on the page (replaces its text).',inputSchema:{type:'object',properties:{slide:{type:'integer',minimum:1,maximum:12},content:{type:'string'}},required:['slide','content']},
+  execute:({slide,content})=>{if(!setSlide(slide-1,content))throw new Error('bad slide');return {ok:true,slide}}},
+ {name:'read_drafts',description:'Read the user\'s current slide drafts.',execute:()=>drafts()}
+];
+function add(role,html){const d=document.createElement('div');d.className='m '+role;d.innerHTML=html;$('msgs').appendChild(d);$('msgs').scrollTop=1e9;return d}
+const CHIPS=['What exactly do I need to submit?','Am I eligible if my company isn\'t incorporated?','What can the grant money be spent on?','What should my WSP roadmap slide include?','Review my deck drafts against the judging criteria','Write my 5-minute voiceover script','How do I upload my video to YouTube?'];
+$('chips').innerHTML=CHIPS.map(c=>`<button type="button">${esc(c)}</button>`).join('');
+$('chips').addEventListener('click',e=>{if(e.target.tagName==='BUTTON')ask(e.target.textContent)});
+function hello(){$('msgs').innerHTML='';add('a',md("Hi! I know everything in this guide, the official NSRCEL email and the briefing session. Ask me anything, for example *\"Can I use the grant for a studio?\"*. I can also **write or improve your slides**: tell me about your venture and say which slides to draft."))}
+hello();
+async function ask(q){
+  if(busy||!q.trim()||!sample)return;busy=true;
+  $('chat').classList.add('open');add('u',esc(q));hist.push({role:'user',content:q});
+  const a=add('a','<p style="color:var(--muted)">Thinking…</p>');
+  const msgs=[{role:'user',content:RULES+'\n\n'+knowledge()+'\n\nAcknowledge.'},{role:'assistant',content:'Understood. Ready to help.'},...hist];
+  try{
+    const r=await sample(msgs,{cache:false,tools,onText:({text})=>{a.innerHTML=md(text);$('msgs').scrollTop=1e9}});
+    a.innerHTML=md(r.text||'(no answer)');hist.push({role:'assistant',content:r.text||''});
+    if(hist.length>16)hist=hist.slice(-16);
+  }catch(e){
+    a.innerHTML=md(e&&e.code==='rate_limited'?'I\'m getting a lot of requests. Please wait a minute and try again.':e&&e.code==='not_granted'?'The assistant needs your permission to run. Reload and allow it when asked.':'Something went wrong. Please try again.');hist.pop();
+  }
+  busy=false;
+}
+$('chatForm').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value;$('q').value='';ask(q)});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('chatForm').requestSubmit()}});
+$('fab').addEventListener('click',()=>{$('chat').classList.toggle('open');if($('chat').classList.contains('open'))$('q').focus()});
+$('closeChat').addEventListener('click',()=>$('chat').classList.remove('open'));
+$('clearChat').addEventListener('click',()=>{hist=[];hello()});
+document.getElementById('slides').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.imp){const i=+b.dataset.imp;ask(`Improve slide ${i+1} (${SLIDES[i].t}) using my current draft and NSRCEL's guidance, and write it back to the slide.`)}
+  if(b.dataset.ask){const i=+b.dataset.ask;$('chat').classList.add('open');$('q').value=`About slide ${i+1} (${SLIDES[i].t}): `;$('q').focus()}
+});
+// deck drafter
+try{$('brief').value=store.get('brief')||''}catch(e){}
+$('brief').addEventListener('input',()=>store.set('brief',$('brief').value));
+$('draftBtn').addEventListener('click',async()=>{
+  const brief=$('brief').value.trim();if(!brief){$('draftStatus').textContent='Add some details about your venture first.';return}
+  if(!sample||busy)return;busy=true;$('draftBtn').disabled=true;$('draftStatus').textContent='Drafting your 12 slides… (about 30–60 seconds)';
+  const prompt=`${RULES}\n\n${knowledge()}\n\nVENTURE BRIEF FROM THE FOUNDER:\n${brief}\n\nTASK: Draft all 12 slides for this founder's NSRCEL WSP6 grant pitch deck. Return ONLY JSON: {"slides":[12 strings]} in slide order. Each string: a punchy slide headline on line 1, then 3–5 short bullet lines starting with "• ", then a final line "Say: …" with a one-sentence voiceover cue. Use only facts from the brief and existing drafts, and put [add: …] where something is missing. Slide 11 must cover where they were when they joined WSP versus now, the next 6 months, personal growth, and the ask (≤ ₹7 lakh) with a use-of-funds split. The whole deck should be pitchable in under 5 minutes.`;
+  try{
+    const out=await sample.json(prompt,{modelTier:'complex'});
+    const arr=out&&out.slides;if(!Array.isArray(arr))throw 0;
+    const ow=$('overwrite').checked;let n=0;
+    arr.slice(0,12).forEach((t,i)=>{const ta=document.querySelector(`textarea[data-slide="${i}"]`);if(ow||!ta.value.trim()){setSlide(i,String(t));n++}});
+    $('draftStatus').textContent=n?`Done. ${n} slides drafted below. Edit them, or use ✨ Improve on any slide.`:'Every slide already had a draft. Tick "Overwrite" to replace them.';
+  }catch(e){$('draftStatus').textContent=e&&e.code==='rate_limited'?'Too many requests. Wait a minute and try again.':'Couldn\'t draft this time. Please try again.'}
+  busy=false;$('draftBtn').disabled=false;
+});
+(async()=>{try{if(window.claude&&claude.use){sample=await claude.use('sample');if(sample)document.body.classList.add('ai-on')}}catch(e){}})();
+}
+</script>
+</body>
+</html>
